@@ -56,6 +56,27 @@ for (const c of cases) {
       expect(body).not.toMatch(/R\$\s?\d/)
     })
 
+    test('respostas do FAQ estão no HTML do servidor, sem clique', async ({ request }) => {
+      const res = await request.get(c.path)
+      const html = await res.text()
+      for (const item of service.faq[c.lang]) {
+        // O HTML escapa aspas/apóstrofos; compara pelo trecho inicial sem eles.
+        const probe = item.a.split(/["'&<>]/)[0].trim()
+        expect(html, item.q).toContain(probe)
+      }
+    })
+
+    test('FAQ abre e fecha pelo teclado', async ({ page }) => {
+      const first = page.locator('details summary').first()
+      const details = page.locator('details').first()
+      await expect(details).not.toHaveAttribute('open', '')
+      await first.focus()
+      await page.keyboard.press('Enter')
+      await expect(details).toHaveAttribute('open', '')
+      await page.keyboard.press('Enter')
+      await expect(details).not.toHaveAttribute('open', '')
+    })
+
     test('JSON-LD Service sem offers', async ({ page }) => {
       const blocks = await page
         .locator('script[type="application/ld+json"]')
