@@ -162,5 +162,19 @@
     "seeCase": "Ver case",
     "seeCasePlaceholder": "Ver case em breve",
     "home": "Início"
+  },
+  "servicesSection": {
+    "label": "Serviços / 03",
+    "title": "Feito para fazer diferença",
+    "lead": "Do primeiro esboço ao lançamento, com um time enxuto e entregas claras.",
+    "otherIdea": "Tem outra ideia em mente? Montamos o time em volta do problema.",
+    "seeAll": "Ver todos os serviços",
+    "talk": "Vamos conversar"
+  },
+  "casesSection": {
+    "label": "Cases",
+    "title": "Projetos que falam por si",
+    "lead": "Uma seleção dos projetos que desenvolvemos junto com nossos clientes.",
+    "seeAll": "Ver todos os cases"
   }
 }
