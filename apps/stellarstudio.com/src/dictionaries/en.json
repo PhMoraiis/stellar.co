@@ -131,5 +131,15 @@
         "rate_limited": "Too many submissions in a short time. Try again in a few minutes or reach us on WhatsApp or by email:",
         "disabled": "The form is unavailable right now. Reach us on WhatsApp or by email:"
       }
-    }
+    },
+  "servicePage": {
+    "requestQuote": "Request a quote",
+    "bookCall": "Book a call",
+    "includes": "What's included",
+    "howToHire": "How to hire us",
+    "howWeWork": "How we work",
+    "faq": "Frequently asked questions",
+    "otherServices": "Other services",
+    "customQuote": "Custom quote"
   }
+}

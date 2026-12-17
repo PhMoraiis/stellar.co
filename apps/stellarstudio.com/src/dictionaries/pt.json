@@ -131,5 +131,15 @@
         "rate_limited": "Muitos envios em pouco tempo. Tente de novo em alguns minutos ou fale com a gente pelo WhatsApp ou e-mail:",
         "disabled": "O formulário está indisponível no momento. Fale com a gente pelo WhatsApp ou e-mail:"
       }
-    }
+    },
+  "servicePage": {
+    "requestQuote": "Pedir orçamento",
+    "bookCall": "Agendar call",
+    "includes": "O que está incluso",
+    "howToHire": "Como contratar",
+    "howWeWork": "Como trabalhamos",
+    "faq": "Perguntas frequentes",
+    "otherServices": "Outros serviços",
+    "customQuote": "Sob consulta"
   }
+}

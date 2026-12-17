@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import ContactBlock from '@/components/ContactBlock'
 import PageShell from '@/components/PageShell'
+import ServiceDetail from '@/components/ServiceDetail'
 import { CASES, getCaseBySlug } from '@/content/cases'
 import { getServiceBySlug, SERVICES } from '@/content/services'
 import { isLang, LANGS, type Lang } from '@/lib/i18n'
@@ -13,7 +14,6 @@ import {
   SECTION_SEGMENTS,
   sectionFromSegment,
   sectionPath,
-  servicePath,
 } from '@/lib/routes'
 
 export const dynamicParams = false
@@ -79,17 +79,17 @@ export default async function DetailPage({ params }: { params: P }) {
   const r = resolve(lang, section, slug)
   if (!r) notFound()
 
-  const isService = r.kind === 'service'
-  const name = isService ? r.service.name[r.lang] : r.item.title[r.lang]
-  const parent = isService
-    ? { name: r.lang === 'en' ? 'Services' : 'Serviços', href: sectionPath(r.lang, 'services') }
-    : { name: 'Cases', href: sectionPath(r.lang, 'cases') }
-  const defaultService = isService
-    ? r.service.id
-    : (r.item.services[0] ?? 'unsure')
-  const page = isService
-    ? servicePath(r.lang, r.service.id)
-    : casePath(r.lang, r.item.id)
+  if (r.kind === 'service') {
+    return (
+      <PageShell>
+        <ServiceDetail lang={r.lang} service={r.service} />
+      </PageShell>
+    )
+  }
+
+  const name = r.item.title[r.lang]
+  const defaultService = r.item.services[0] ?? 'unsure'
+  const page = casePath(r.lang, r.item.id)
 
   return (
     <PageShell>
@@ -98,7 +98,7 @@ export default async function DetailPage({ params }: { params: P }) {
           lang={r.lang}
           items={[
             { name: 'Stellar Studio', href: `/${r.lang}` },
-            parent,
+            { name: 'Cases', href: sectionPath(r.lang, 'cases') },
             { name },
           ]}
         />
