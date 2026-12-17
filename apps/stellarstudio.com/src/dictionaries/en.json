@@ -180,15 +180,11 @@
     "home": "Home"
   },
   "servicesSection": {
-    "label": "Services / 03",
     "title": "Made to make a difference",
     "lead": "From first sketch to launch, with a lean team and clear deliveries.",
-    "otherIdea": "Have something else in mind? We shape the team around the problem.",
-    "seeAll": "See all services",
-    "talk": "Let's talk"
+    "seeAll": "See all services"
   },
   "casesSection": {
-    "label": "Cases",
     "title": "Work that speaks for itself",
     "lead": "A selection of projects we built together with our clients.",
     "seeAll": "See all cases"

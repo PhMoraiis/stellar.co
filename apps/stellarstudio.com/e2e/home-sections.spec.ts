@@ -5,7 +5,6 @@ import type { Lang } from '@/lib/i18n'
 import { casePath, sectionPath, servicePath } from '@/lib/routes'
 
 const LANGS: Lang[] = ['pt-BR', 'en']
-const TALK = { 'pt-BR': 'Vamos conversar', en: "Let's talk" }
 
 for (const lang of LANGS) {
   test.describe(`home sections ${lang}`, () => {
@@ -67,12 +66,6 @@ for (const lang of LANGS) {
         solutionsBeforeCases: true,
         casesBeforePricing: true,
       })
-    })
-
-    test('talk button opens Cal.com', async ({ page }) => {
-      const btn = page.locator('#services').getByRole('button', { name: TALK[lang] })
-      await expect(btn).toHaveAttribute('data-cal-link', 'stellar-studio/30min')
-      await expect(btn).toHaveAttribute('data-cal-namespace', '30min')
     })
   })
 }

@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { getDictionary } from '@/app/dictionaries'
 import GrainGradient from '@/components/GrainGradient'
+import Reveal from '@/components/Reveal'
 import { getFeaturedCases } from '@/content/cases'
 import type { Lang } from '@/lib/i18n'
 import { casePath, sectionPath } from '@/lib/routes'
@@ -17,22 +18,19 @@ export default async function CasesSection({ lang }: { lang: Lang }) {
   return (
     <section id="cases" className="px-4 py-16 md:py-24">
       <div className="mx-auto max-w-7xl">
-        <p className="inline-block rounded-full border border-[#171718]/40 px-4 py-1 text-sm font-medium uppercase tracking-wide">
-          {t.label}
-        </p>
-        <div className="mt-6 grid gap-6 border-t border-[#171718]/15 pt-8 md:grid-cols-2 md:items-end">
+        <Reveal y={50} className="grid gap-6 md:grid-cols-2 md:items-end">
           <h2 className="font-movatif text-4xl uppercase leading-none md:text-6xl">
             {t.title}
             <span className="text-primaryds">.</span>
           </h2>
           <p className="text-[#333] md:max-w-md md:justify-self-end md:text-right">{t.lead}</p>
-        </div>
+        </Reveal>
 
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
           {cases.map((item, i) => {
             const number = String(i + 1).padStart(2, '0')
             return (
-              <li key={item.id}>
+              <Reveal as="li" key={item.id} y={60} delay={0.1 + i * 0.12}>
                 <Link
                   href={casePath(lang, item.id)}
                   aria-label={
@@ -67,12 +65,12 @@ export default async function CasesSection({ lang }: { lang: Lang }) {
                     <span className="text-[#333]">{item.excerpt[lang]}</span>
                   </div>
                 </Link>
-              </li>
+              </Reveal>
             )
           })}
         </ul>
 
-        <div className="mt-12 flex justify-end border-t border-[#171718]/15 pt-8">
+        <Reveal y={20} delay={0.2} className="mt-12 flex justify-end">
           <Link
             href={sectionPath(lang, 'cases')}
             className={`inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline ${FOCUS}`}
@@ -80,7 +78,7 @@ export default async function CasesSection({ lang }: { lang: Lang }) {
             {t.seeAll}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

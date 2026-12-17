@@ -2,6 +2,7 @@ import { ArrowRight, Globe, LayoutDashboard, PanelsTopLeft, Sparkles } from 'luc
 import Link from 'next/link'
 import type { ComponentType } from 'react'
 import { getDictionary } from '@/app/dictionaries'
+import Reveal from '@/components/Reveal'
 import { getFeaturedServices } from '@/content/services'
 import type { Lang } from '@/lib/i18n'
 import { sectionPath, servicePath } from '@/lib/routes'
@@ -30,26 +31,31 @@ export default async function ServicesSection({ lang }: { lang: Lang }) {
 
   return (
     <section id="services" className="px-4 py-16 md:py-24">
-      <div className="mx-auto max-w-7xl border-y border-[#171718]/15">
-        <div className="grid gap-6 py-8 md:grid-cols-[1fr_2fr_1fr] md:items-center md:py-10">
-          <p className="text-sm font-medium uppercase tracking-wide">{t.label}</p>
-          <h2 className="font-movatif text-4xl uppercase leading-none md:text-center md:text-6xl">
+      <div className="mx-auto max-w-7xl">
+        <Reveal y={50} className="grid gap-6 pb-8 md:grid-cols-2 md:items-end md:pb-10">
+          <h2 className="font-movatif text-4xl uppercase leading-none md:text-6xl">
             {t.title}
             <span className="text-primaryds">.</span>
           </h2>
-          <p className="text-[#333] md:text-right">{t.lead}</p>
-        </div>
+          <p className="text-[#333] md:max-w-md md:justify-self-end md:text-right">{t.lead}</p>
+        </Reveal>
 
+        {/* Subgrid no desktop: ícone, título, resumo e tags ficam na mesma linha nas 3 colunas. */}
         <ul className="grid border-t border-[#171718]/15 md:grid-cols-3 md:divide-x md:divide-[#171718]/15 max-md:divide-y max-md:divide-[#171718]/15">
           {services.map((service, i) => {
             const Icon = ICONS[service.icon] ?? Sparkles
             return (
-              <li key={service.id}>
+              <Reveal
+                as="li"
+                key={service.id}
+                delay={0.1 + i * 0.12}
+                className="md:row-span-4 md:grid md:grid-rows-subgrid"
+              >
                 <Link
                   href={servicePath(lang, service.id)}
-                  className={`group flex h-full flex-col gap-10 p-6 transition-colors hover:bg-[#171718]/5 md:min-h-96 md:p-8 ${FOCUS}`}
+                  className={`group flex h-full flex-col gap-4 p-6 transition-colors hover:bg-[#171718]/5 md:row-span-4 md:grid md:grid-rows-subgrid md:p-8 ${FOCUS}`}
                 >
-                  <span className="flex items-center justify-between">
+                  <span className="mb-6 flex items-center justify-between md:mb-16">
                     <span className="font-movatif text-sm">{String(i + 1).padStart(2, '0')}</span>
                     <span
                       className={`flex size-12 items-center justify-center rounded-full ${CIRCLES[i % CIRCLES.length]}`}
@@ -57,49 +63,35 @@ export default async function ServicesSection({ lang }: { lang: Lang }) {
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                   </span>
-                  <div className="mt-auto flex flex-col gap-4">
-                    <h3 className="font-movatif text-3xl uppercase leading-none md:text-4xl">
-                      {service.name[lang]}
-                    </h3>
-                    <span className="text-[#333]">{service.tagline[lang]}</span>
-                    <span className="flex flex-wrap gap-2">
-                      {service.tags[lang].map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full border border-[#171718]/30 px-3 py-1 text-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </span>
-                  </div>
+                  <h3 className="font-movatif text-3xl uppercase leading-none md:text-4xl">
+                    {service.name[lang]}
+                  </h3>
+                  <span className="text-[#333]">{service.tagline[lang]}</span>
+                  <span className="flex flex-wrap content-start gap-2">
+                    {service.tags[lang].map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[#171718]/30 px-3 py-1 text-sm"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </span>
                 </Link>
-              </li>
+              </Reveal>
             )
           })}
         </ul>
 
-        <div className="flex flex-col gap-6 border-t border-[#171718]/15 py-8 md:flex-row md:items-center md:justify-between">
-          <p className="max-w-md text-lg">{t.otherIdea}</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href={sectionPath(lang, 'services')}
-              className={`inline-flex items-center gap-2 rounded-full px-2 py-2 font-medium underline-offset-4 hover:underline ${FOCUS}`}
-            >
-              {t.seeAll}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <button
-              type="button"
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#171718] px-6 py-3 font-medium text-white transition-colors hover:bg-black ${FOCUS}`}
-              data-cal-namespace="30min"
-              data-cal-link="stellar-studio/30min"
-              data-cal-config='{"layout":"month_view"}'
-            >
-              {t.talk}
-            </button>
-          </div>
-        </div>
+        <Reveal y={20} delay={0.2} className="flex justify-end border-t border-[#171718]/15 pt-8">
+          <Link
+            href={sectionPath(lang, 'services')}
+            className={`inline-flex items-center gap-2 font-medium underline-offset-4 hover:underline ${FOCUS}`}
+          >
+            {t.seeAll}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   )
