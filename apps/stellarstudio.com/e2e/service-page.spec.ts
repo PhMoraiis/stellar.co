@@ -97,8 +97,8 @@ for (const c of cases) {
           .locator(`a[href="${c.servicesHref}"]`),
       ).toBeVisible()
       const crumbs = page.getByRole('navigation', { name: /breadcrumb|trilha/i })
-      await expect(crumbs.locator('li').nth(0)).toHaveText(c.home)
-      await expect(crumbs.locator('li').nth(1)).toHaveText(c.parent)
+      await expect(crumbs.locator('li').nth(0).locator('a')).toHaveText(c.home)
+      await expect(crumbs.locator('li').nth(1).locator('a')).toHaveText(c.parent)
       await expect(page).toHaveTitle(service.seo[c.lang].title)
       await page.getByRole('link', { name: new RegExp(c.quote) }).first().click()
       await expect(page).toHaveURL(/#orcamento$/)
