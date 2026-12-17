@@ -7,24 +7,28 @@ import { motion } from "motion/react"
 import { useLanguageTransition } from "@/components/LanguageTransition"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { isLang, type Lang } from "@/lib/i18n"
+import { translatePath } from "@/lib/routes"
 
-export default function SwitcherOrigin() {
+export default function SwitcherOrigin({ onSwitch }: { onSwitch?: () => void }) {
   const id = useId()
   const pathname = usePathname()
   const params = useParams()
   const { changeLanguage, isChanging: isTransitioning } = useLanguageTransition()
 
-  const currentLang = params?.lang as string || 'pt-BR'
+  const rawLang = params?.lang
+  const currentLang = isLang(rawLang) ? rawLang : 'pt-BR'
   const checked = currentLang === 'en'
 
   const handleLanguageChange = (isEnglish: boolean) => {
     if (isTransitioning) return
 
-    const newLang = isEnglish ? 'en' : 'pt-BR'
-    const pathWithoutLang = pathname.replace(`/${currentLang}`, '') || '/'
+    const newLang: Lang = isEnglish ? 'en' : 'pt-BR'
+    onSwitch?.()
 
+    // translatePath traduz os segmentos (servicos/services, slugs) e mantém a âncora na home.
     // A transição (véu, volta ao topo e navegação) fica no LanguageTransition
-    changeLanguage(`/${newLang}${pathWithoutLang}`)
+    changeLanguage(translatePath(`${pathname}${window.location.hash}`, newLang))
   }
 
   return (

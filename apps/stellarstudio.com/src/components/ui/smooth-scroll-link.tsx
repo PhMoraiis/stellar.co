@@ -11,6 +11,8 @@ interface SmoothScrollLinkProps {
   offset?: number
   duration?: number
   onClick?: () => void
+  ariaCurrent?: 'page'
+  dataActive?: boolean
 }
 
 /**
@@ -25,6 +27,8 @@ export default function SmoothScrollLink({
   offset = -100, // Offset negativo para compensar header fixo
   duration = 1.2,
   onClick,
+  ariaCurrent,
+  dataActive,
 }: SmoothScrollLinkProps) {
   const lenis = useLenis()
 
@@ -52,7 +56,13 @@ export default function SmoothScrollLink({
   }
 
   return (
-    <Link href={href} className={className} onClick={handleClick}>
+    <Link
+      href={href}
+      className={className}
+      onClick={handleClick}
+      aria-current={ariaCurrent}
+      data-active={dataActive ? 'true' : undefined}
+    >
       {children}
     </Link>
   )

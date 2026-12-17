@@ -4,7 +4,12 @@
       "solutions": "Soluções",
       "pricing": "Orçamentos",
       "faq": "FAQ",
-      "btn": "Agendar Meet"
+      "btn": "Agendar Meet",
+      "services": "Serviços",
+      "cases": "Cases",
+      "privacy": "Privacidade",
+      "menu": "Menu",
+      "closeMenu": "Fechar menu"
     },
     "hero": {
         "badge": "Agenda de 2026 Aberta",

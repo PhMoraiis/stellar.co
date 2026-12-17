@@ -7,31 +7,33 @@ import SmoothScrollLink from '../ui/smooth-scroll-link'
 import FooterSocials from './Socials'
 import SwitcherOrigin from '../SwitcherLanguage'
 import { useDictionary } from '@/hooks/useDictionary'
+import { useLang } from '@/hooks/useLang'
+import { isPrivacyPolicyReviewed } from '@/lib/flags'
 import { trackMetaEvent } from '@/lib/meta-pixel'
+import { footerLinks } from '@/lib/nav'
+import { homePath } from '@/lib/routes'
+import { usePathname } from 'next/navigation'
 
 const Footer = () => {
   const dict = useDictionary()
+  const lang = useLang()
+  const isHome = usePathname() === homePath(lang)
   const renderFooterNavs = () => {
-    const navItems = [
-      { title: dict.headerAndFooter.about, route: '#about' },
-      { title: dict.headerAndFooter.solutions, route: '#solutions' },
-      { title: dict.headerAndFooter.pricing, route: '#pricing' },
-      { title: dict.headerAndFooter.faq, route: '#faq' },
-    ]
+    const navItems = footerLinks(lang, isHome, dict, isPrivacyPolicyReviewed())
 
     return (
       <ul className="text-gray-200 text-xl lg:text-3xl md:text-3xl lowercase">
         {navItems.map((item) => (
           <li
-            key={item.title}
+            key={item.name}
             className="flex-col gap-y-1 block duration-300 ease-in"
           >
             <SmoothScrollLink 
-              href={item.route}
+              href={item.href}
               offset={-100}
               duration={1.8}
             >
-              <CenterUnderline label={item.title} />
+              <CenterUnderline label={item.name} />
             </SmoothScrollLink>
           </li>
         ))}

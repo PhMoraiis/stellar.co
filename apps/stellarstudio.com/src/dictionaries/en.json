@@ -4,7 +4,12 @@
       "solutions": "Solutions",
       "pricing": "Pricing",
       "faq": "FAQ",
-      "btn": "Schedule a Meet"
+      "btn": "Schedule a Meet",
+      "services": "Services",
+      "cases": "Cases",
+      "privacy": "Privacy",
+      "menu": "Menu",
+      "closeMenu": "Close menu"
     },
     "hero": {
         "badge": "Now Booking 2026",
