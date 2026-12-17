@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd"
+
 export default function StructuredData() {
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -87,17 +89,5 @@ export default function StructuredData() {
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
     </>
-  )
-}
-
-function JsonLd({ data }: { data: object }) {
-  return (
-    <script
-      type="application/ld+json"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD estático, com "<" escapado
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, '\\u003c')
-      }}
-    />
   )
 }

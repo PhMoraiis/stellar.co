@@ -10,6 +10,16 @@ Projetos típicos duram de 1 a 3 meses, incluindo planejamento, design, desenvol
 - [Site em inglês](https://stellarbr.studio/en): versão em inglês do mesmo conteúdo
 - [Ofertas](https://oferta.stellarbr.studio): página de ofertas e pacotes
 
+## Serviços
+
+- [Todos os serviços](https://stellarbr.studio/pt-BR/servicos): visão geral dos serviços, todos sob consulta
+- [Landing Page](https://stellarbr.studio/pt-BR/servicos/landing-page)
+- [Site Institucional](https://stellarbr.studio/pt-BR/servicos/site-institucional)
+- [Sistema Web](https://stellarbr.studio/pt-BR/servicos/sistema-web)
+- [Social Media](https://stellarbr.studio/pt-BR/servicos/social-media)
+- [Branding](https://stellarbr.studio/pt-BR/servicos/branding)
+- [Design de Produto UX/UI](https://stellarbr.studio/pt-BR/servicos/design-de-produto-ux-ui)
+
 ## Contato
 
 - [E-mail](mailto:hello@stellarbr.studio): hello@stellarbr.studio
