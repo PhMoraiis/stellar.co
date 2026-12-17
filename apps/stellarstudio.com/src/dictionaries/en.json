@@ -152,5 +152,14 @@
     "testimonial": "Testimonial",
     "otherCases": "Other cases",
     "servicesInvolved": "Services involved"
+  },
+  "listing": {
+    "servicesTitle": "Services",
+    "servicesLead": "From the first sketch to launch: websites, systems, branding and content tailored to your business.",
+    "casesTitle": "Cases",
+    "casesLead": "Projects we have built with our clients. New cases will be published soon.",
+    "seeService": "See service",
+    "seeCase": "See case",
+    "home": "Home"
   }
 }

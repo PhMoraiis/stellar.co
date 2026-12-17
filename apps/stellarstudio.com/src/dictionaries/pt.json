@@ -152,5 +152,14 @@
     "testimonial": "Depoimento",
     "otherCases": "Outros cases",
     "servicesInvolved": "Serviços envolvidos"
+  },
+  "listing": {
+    "servicesTitle": "Serviços",
+    "servicesLead": "Do primeiro esboço ao lançamento: sites, sistemas, marca e conteúdo feitos sob medida para o seu negócio.",
+    "casesTitle": "Cases",
+    "casesLead": "Projetos que desenvolvemos com nossos clientes. Novos cases serão publicados em breve.",
+    "seeService": "Ver serviço",
+    "seeCase": "Ver case",
+    "home": "Início"
   }
 }
