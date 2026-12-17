@@ -36,6 +36,23 @@ describe('validateQuote', () => {
     })
   })
 
+  it('collapses newlines and repeated spaces in single-line fields', () => {
+    const r = validateQuote({
+      ...valid,
+      name: '  Ana \n  Maria\t Silva ',
+      whatsapp: '(61)\n99999   0000',
+      page: '/pt-BR/\nservicos',
+      message: 'linha um do pedido\n\nlinha dois do pedido',
+    })
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.data.name).toBe('Ana Maria Silva')
+    expect(r.data.whatsapp).toBe('(61) 99999 0000')
+    expect(r.data.page).toBe('/pt-BR/ servicos')
+    // A mensagem é multilinha e não é alterada
+    expect(r.data.message).toBe('linha um do pedido\n\nlinha dois do pedido')
+  })
+
   it('treats empty optional fields as absent', () => {
     const r = validateQuote({ ...valid, whatsapp: ' ', budget: '' })
     expect(r.ok).toBe(true)

@@ -98,14 +98,16 @@ export function validateQuote(
   | { ok: true; data: QuoteData }
   | { ok: false; errors: QuoteErrors } {
   const get = (k: string) => (typeof raw[k] === 'string' ? raw[k].trim() : '')
-  const name = get('name')
+  // Campos de uma linha: quebras e espaços repetidos viram um espaço só
+  const getLine = (k: string) => get(k).replace(/\s+/g, ' ')
+  const name = getLine('name')
   const email = get('email')
-  const whatsapp = get('whatsapp')
+  const whatsapp = getLine('whatsapp')
   const service = get('service')
   const budget = get('budget')
   const message = get('message')
   const lang = get('lang')
-  const page = get('page')
+  const page = getLine('page')
 
   const errors: QuoteErrors = {}
 
