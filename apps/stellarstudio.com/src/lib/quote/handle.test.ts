@@ -162,4 +162,34 @@ describe('handleQuote', () => {
     expect(await handleQuote(raw, c)).toEqual({ status: 'rate_limited' })
     expect(f).toHaveBeenCalledTimes(5)
   })
+
+  it('does not spend rate-limit quota on invalid submissions', async () => {
+    const f = okFetch()
+    const c = ctx({ ...ON, RESEND_API_KEY: 'k' }, f)
+    const bad = { ...raw, message: 'curta' }
+    for (let i = 0; i < 6; i++) {
+      expect((await handleQuote(bad, c)).status).toBe('invalid')
+    }
+    expect(await handleQuote(raw, c)).toEqual({ status: 'success' })
+    expect(f).toHaveBeenCalledTimes(1)
+  })
+
+  it('passes an abort signal to the Resend request', async () => {
+    const f = okFetch()
+    await handleQuote(raw, ctx({ ...ON, RESEND_API_KEY: 'k' }, f))
+    const init = (f as unknown as ReturnType<typeof vi.fn>).mock.calls[0][1]
+    expect(init.signal).toBeInstanceOf(AbortSignal)
+  })
+
+  it.each(['AbortError', 'TimeoutError'])(
+    'returns a generic error when the request is aborted (%s)',
+    async (name) => {
+      const f = vi.fn(async () => {
+        throw new DOMException('The operation timed out', name)
+      }) as unknown as typeof fetch
+      const r = await handleQuote(raw, ctx({ ...ON, RESEND_API_KEY: 'k' }, f))
+      expect(r).toEqual({ status: 'error' })
+      expect(error).toHaveBeenCalledWith('[quote] resend request failed')
+    }
+  )
 })

@@ -8,6 +8,7 @@ export type QuoteState = {
 }
 
 export const RESEND_ENDPOINT = 'https://api.resend.com/emails'
+const RESEND_TIMEOUT_MS = 10_000
 const DEFAULT_TO = 'hello@stellarbr.studio'
 const DEFAULT_FROM = 'Site Stellar <site@stellarbr.studio>'
 
@@ -30,10 +31,11 @@ export async function handleQuote(
 
   if (isSpam(raw, ctx.now)) return { status: 'success' }
 
-  if (!ctx.limiter.check(ctx.ip, ctx.now)) return { status: 'rate_limited' }
-
+  // Valida antes de limitar: só envios válidos gastam a cota do IP
   const result = validateQuote(raw)
   if (!result.ok) return { status: 'invalid', errors: result.errors }
+
+  if (!ctx.limiter.check(ctx.ip, ctx.now)) return { status: 'rate_limited' }
 
   const apiKey = env.RESEND_API_KEY?.trim()
   if (!apiKey) {
@@ -63,9 +65,10 @@ export async function handleQuote(
         text,
         html,
       }),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
     })
   } catch {
-    // O erro não é logado: a mensagem poderia carregar dados da requisição
+    // Timeout (AbortError/TimeoutError) cai aqui também. O erro não é logado: a mensagem poderia carregar dados da requisição
     console.error('[quote] resend request failed')
     return { status: 'error' }
   }
