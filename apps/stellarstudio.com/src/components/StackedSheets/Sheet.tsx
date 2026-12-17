@@ -1,9 +1,9 @@
 'use client'
 
 import { ArrowRight } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import Link from 'next/link'
-import { type RefObject, useEffect, useState } from 'react'
+import type { RefObject } from 'react'
 import GrainGradient from '@/components/GrainGradient'
 
 export type SheetTone = 'light' | 'dark' | 'accent'
@@ -23,14 +23,25 @@ export type SheetItem = {
   gradient?: [string, string]
 }
 
+type ToneClasses = {
+  sheet: string
+  muted: string
+  dot: string
+  tag: string
+  cta: string
+  /** Anel de foco: contrasta com o fundo da folha, não com o botão (WCAG 2.4.7). */
+  ring: string
+}
+
 // Contraste AA: no laranja o texto é grafite (branco sobre laranja fica abaixo de 4.5:1)
-const TONES: Record<SheetTone, { sheet: string; muted: string; dot: string; tag: string; cta: string }> = {
+const TONES: Record<SheetTone, ToneClasses> = {
   light: {
     sheet: 'bg-background text-[#171718]',
     muted: 'text-zinc-600',
     dot: 'text-primaryds',
     tag: 'border-[#171718]/25',
     cta: 'bg-[#171718] text-white hover:bg-zinc-700',
+    ring: 'focus-visible:outline-[#171718]',
   },
   dark: {
     sheet: 'bg-[#171718] text-white',
@@ -38,6 +49,7 @@ const TONES: Record<SheetTone, { sheet: string; muted: string; dot: string; tag:
     dot: 'text-primaryds',
     tag: 'border-white/30',
     cta: 'bg-white text-[#171718] hover:bg-zinc-200',
+    ring: 'focus-visible:outline-white',
   },
   accent: {
     sheet: 'bg-primaryds text-[#171718]',
@@ -45,29 +57,28 @@ const TONES: Record<SheetTone, { sheet: string; muted: string; dot: string; tag:
     dot: 'text-white',
     tag: 'border-[#171718]/40',
     cta: 'bg-[#171718] text-white hover:bg-zinc-700',
+    ring: 'focus-visible:outline-[#171718]',
   },
 }
 
 /**
- * Uma folha da pilha. O sticky vem só do CSS (`motion-safe:`), então o HTML do servidor
- * já sai certo com ou sem "reduzir movimento" (com ele, a folha fica `static`, sem
- * `relative`, para virar lista comum). O JS liga só a escala e o overlay, que
- * acompanham a entrada da folha seguinte (`next`), usando apenas transform e opacity.
+ * Uma folha da pilha. Sticky, altura fixa e recorte vêm só do CSS, pela variante `stack`
+ * (movimento liberado e altura de tela suficiente, ver `globals.css`). Fora dela a folha
+ * é `static`, com `min-h-svh` e sem recorte: vira lista comum. O JS (`animate`) liga só a
+ * escala e o overlay, que acompanham a entrada da folha seguinte (`next`), usando apenas
+ * transform e opacity.
  */
 export default function Sheet({
   item,
   self,
   next,
+  animate,
 }: {
   item: SheetItem
   self: RefObject<HTMLElement | null>
   next?: RefObject<HTMLElement | null>
+  animate: boolean
 }) {
-  const reduceMotion = useReducedMotion()
-  // Só anima depois de montar: evita divergência de hidratação no atributo style
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => setMounted(true), [])
-
   // A última folha não tem seguinte; mede a si mesma e não aplica nada
   const { scrollYProgress } = useScroll({
     target: next ?? self,
@@ -75,7 +86,7 @@ export default function Sheet({
   })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
   const overlay = useTransform(scrollYProgress, [0, 1], [0, 0.4])
-  const animate = mounted && reduceMotion === false && next !== undefined
+  const active = animate && next !== undefined
 
   const tone = TONES[item.tone]
 
@@ -83,10 +94,10 @@ export default function Sheet({
     <motion.article
       ref={self}
       aria-labelledby={`${item.id}-title`}
-      style={animate ? { scale } : undefined}
-      className={`flex h-svh origin-top flex-col overflow-hidden motion-safe:sticky motion-safe:top-0 ${tone.sheet}`}
+      style={active ? { scale } : undefined}
+      className={`flex min-h-svh origin-top flex-col stack:sticky stack:top-0 stack:h-svh stack:overflow-hidden ${tone.sheet}`}
     >
-      <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-6 px-6 pt-28 pb-10 md:gap-8 md:pt-32 md:pb-16">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 pt-28 pb-10 stack:min-h-0 md:gap-8 md:pt-32 md:pb-16">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm font-medium uppercase tracking-wide">
           <span className="font-movatif">{item.number}</span>
           {item.meta.length > 0 && <p className={tone.muted}>{item.meta.join(' · ')}</p>}
@@ -96,7 +107,7 @@ export default function Sheet({
           <GrainGradient
             from={item.gradient[0]}
             to={item.gradient[1]}
-            className="min-h-0 flex-1 rounded-3xl"
+            className="min-h-48 flex-1 rounded-3xl stack:min-h-0"
           />
         )}
 
@@ -125,7 +136,7 @@ export default function Sheet({
           )}
           <Link
             href={item.href}
-            className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${tone.cta}`}
+            className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${tone.cta} ${tone.ring}`}
           >
             {item.ctaLabel}
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -136,8 +147,9 @@ export default function Sheet({
       {next && (
         <motion.div
           aria-hidden="true"
-          style={animate ? { opacity: overlay } : undefined}
-          className="pointer-events-none absolute inset-0 bg-black opacity-0 motion-reduce:hidden"
+          data-sheet-overlay=""
+          style={active ? { opacity: overlay } : undefined}
+          className="pointer-events-none absolute inset-0 hidden bg-black opacity-0 stack:block"
         />
       )}
     </motion.article>

@@ -1,21 +1,77 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import { SERVICES } from '@/content/services'
 
 const PATH = '/pt-BR/servicos'
 const sorted = [...SERVICES].sort((a, b) => a.order - b.order)
 
-/** Rola com a roda do mouse (o Lenis anima) até a condição valer, em até `max` passos. */
-async function wheelUntil(page: Page, done: () => Promise<boolean>, max = 40) {
+/**
+ * Rola com a roda do mouse (o Lenis anima) até a condição valer, em até `max` passos,
+ * e depois espera o Lenis assentar. Falha com mensagem clara se a condição nunca valer.
+ */
+async function wheelUntil(page: Page, label: string, done: () => Promise<boolean>, max = 40) {
   for (let i = 0; i < max; i++) {
-    if (await done()) return
+    if (await done()) break
     await page.mouse.wheel(0, 600)
     // Dá um quadro ao Lenis antes de checar de novo
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r(null))))
   }
+  await expect
+    .poll(done, {
+      timeout: 10_000,
+      message: `wheelUntil: "${label}" não aconteceu após ${max} passos de 600 px`,
+    })
+    .toBe(true)
 }
+
+/** Instala `window.__contrast(a, b)`: razão WCAG entre duas cores CSS quaisquer (inclui oklch). */
+function installContrast() {
+  const ctx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+  const rgb = (...layers: string[]) => {
+    ctx.clearRect(0, 0, 1, 1)
+    for (const css of layers) {
+      ctx.fillStyle = css
+      ctx.fillRect(0, 0, 1, 1)
+    }
+    return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+  }
+  const lum = ([r, g, b]: number[]) => {
+    const lin = (c: number) => {
+      const s = c / 255
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    }
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+  }
+  // `fg` é composto sobre `bg` (cores com alfa, como `outline-ring/50`, contam pelo que aparece)
+  ;(window as unknown as { __contrast: (fg: string, bg: string) => number }).__contrast = (
+    fg,
+    bg,
+  ) => {
+    const y = lum(rgb(bg))
+    const x = lum(rgb(bg, fg))
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+  }
+}
+
+const contrast = (page: Page, a: string, b: string) =>
+  page.evaluate(
+    ([x, y]) => (window as unknown as { __contrast: (a: string, b: string) => number }).__contrast(x, y),
+    [a, b],
+  )
+
+/** O link está de fato visível: o ponto central dele não está coberto por outra coisa. */
+const isHittable = (link: Locator) =>
+  link.evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    return !!hit && (hit === el || el.contains(hit))
+  })
+
+const activeLabel = (page: Page) =>
+  page.evaluate(() => document.activeElement?.textContent?.replace(/\s+/g, ' ').trim() ?? '')
 
 test.describe(PATH, () => {
   test.beforeEach(async ({ page }) => {
+    await page.addInitScript(installContrast)
     await page.goto(PATH)
   })
 
@@ -50,26 +106,24 @@ test.describe(PATH, () => {
     })
 
     // Meio da rolagem: a primeira folha precisa estar presa em top 0 e já encolhida
-    const pastTwoSheets = () =>
+    await wheelUntil(page, 'segunda folha no topo', () =>
       page.evaluate(() => {
         const second = document.querySelectorAll('main article')[1]
         return second ? second.getBoundingClientRect().top <= 0 : false
-      })
-    await wheelUntil(page, pastTwoSheets)
-    await expect.poll(pastTwoSheets, { timeout: 10_000 }).toBe(true)
+      }),
+    )
     await expect
       .poll(() => first.evaluate((el) => Math.round(el.getBoundingClientRect().top)))
       .toBe(0)
     await expect.poll(() => first.evaluate((el) => getComputedStyle(el).transform)).not.toBe('none')
 
     // Todas grudam: quando a última chega ao topo, as 6 dividem o mesmo top (sem sticky, ficariam 1 tela de distância)
-    const lastAtTop = () =>
+    await wheelUntil(page, 'última folha no topo', () =>
       page.evaluate(() => {
         const all = document.querySelectorAll('main article')
         return all[all.length - 1].getBoundingClientRect().top <= 0
-      })
-    await wheelUntil(page, lastAtTop)
-    await expect.poll(lastAtTop, { timeout: 10_000 }).toBe(true)
+      }),
+    )
     const spread = await page.evaluate(() => {
       const tops = [...document.querySelectorAll('main article')].map(
         (el) => el.getBoundingClientRect().top,
@@ -80,24 +134,23 @@ test.describe(PATH, () => {
 
     // Fim: o footer aparece, sem trava de scroll
     const footer = page.locator('footer').last()
-    await wheelUntil(page, async () => {
+    await wheelUntil(page, 'footer na tela', async () => {
       const r = await footer.boundingBox()
       return !!r && r.y < (page.viewportSize()?.height ?? 0)
     })
-    await expect(footer).toBeInViewport({ timeout: 10_000 })
+    await expect(footer).toBeInViewport()
 
     const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls)
     expect(cls).toBeLessThan(0.01)
   })
 
-  test('reduzir movimento: folhas estáticas, sem transform', async ({ page }) => {
+  test('reduzir movimento: folhas estáticas, sem transform nem overlay', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.reload()
     const first = page.locator('main article').first()
     await expect(first).toHaveCSS('position', 'static')
-    const scrolled = () => page.evaluate(() => window.scrollY > 1000)
-    await wheelUntil(page, scrolled)
-    await expect.poll(scrolled).toBe(true)
+    await expect(first.locator('[data-sheet-overlay]')).toBeHidden()
+    await wheelUntil(page, 'rolou 1000 px', () => page.evaluate(() => window.scrollY > 1000))
     await expect(first).toHaveCSS('transform', 'none')
   })
 
@@ -106,41 +159,80 @@ test.describe(PATH, () => {
     const seen: string[] = []
     for (let i = 0; i < 80 && seen.length < expected.length; i++) {
       await page.keyboard.press('Tab')
-      const label = await page.evaluate(
-        () => document.activeElement?.textContent?.replace(/\s+/g, ' ').trim() ?? '',
-      )
+      const label = await activeLabel(page)
       if (label.startsWith('Ver serviço')) seen.push(label)
       else if (seen.length > 0) break
     }
     expect(seen).toEqual(expected)
   })
+
+  test('anel de foco contrasta com a folha nos 3 tons (3:1)', async ({ page }) => {
+    const ctas = page.locator('main article').getByRole('link')
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab')
+      if ((await activeLabel(page)).startsWith('Ver serviço')) break
+    }
+    // Primeiras 3 folhas: claro, grafite, laranja
+    for (let n = 0; n < 3; n++) {
+      if (n > 0) await page.keyboard.press('Tab')
+      const cta = ctas.nth(n)
+      await expect(cta).toBeFocused()
+      await expect(cta).not.toHaveCSS('outline-style', 'none')
+      // `transition-colors` também anima o outline-color: espera a transição acabar
+      await expect
+        .poll(
+          async () => {
+            const { outline, sheet } = await cta.evaluate((el) => ({
+              outline: getComputedStyle(el).outlineColor,
+              sheet: getComputedStyle(el.closest('article') as Element).backgroundColor,
+            }))
+            return contrast(page, outline, sheet)
+          },
+          { message: `anel de foco da folha ${n + 1}` },
+        )
+        .toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  test('Shift+Tab para uma folha coberta rola até ela e o link fica visível', async ({ page }) => {
+    await wheelUntil(page, 'última folha no topo', () =>
+      page.evaluate(() => {
+        const all = document.querySelectorAll('main article')
+        return all[all.length - 1].getBoundingClientRect().top <= 0
+      }),
+    )
+    const ctas = page.locator('main article').getByRole('link')
+    await ctas.last().focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(ctas.nth(4)).toBeFocused()
+    await expect(ctas.nth(4)).toHaveText(`Ver serviço ${sorted[4].name['pt-BR']}`)
+    await expect.poll(() => isHittable(ctas.nth(4))).toBe(true)
+  })
+
+  test('breadcrumb legível sobre o fundo da página (AA)', async ({ page }) => {
+    const link = page.getByRole('navigation', { name: 'Trilha de navegação' }).getByRole('link')
+    await expect(link).toHaveText('Início')
+    const color = await link.evaluate((el) => getComputedStyle(el).color)
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    expect(await contrast(page, color, bg)).toBeGreaterThanOrEqual(4.5)
+  })
 })
 
-test('breadcrumb legível sobre o fundo da página (AA)', async ({ page }) => {
-  await page.goto(PATH)
-  const link = page.getByRole('navigation', { name: 'Trilha de navegação' }).getByRole('link')
-  await expect(link).toHaveText('Início')
-  const ratio = await link.evaluate((el) => {
-    // O Chrome devolve oklch() no computed style; o canvas converte qualquer cor CSS para sRGB
-    const ctx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
-    const rgb = (css: string) => {
-      ctx.clearRect(0, 0, 1, 1)
-      ctx.fillStyle = css
-      ctx.fillRect(0, 0, 1, 1)
-      return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
-    }
-    const lum = ([r, g, b]: number[]) => {
-      const lin = (c: number) => {
-        const s = c / 255
-        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
-      }
-      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
-    }
-    const fg = lum(rgb(getComputedStyle(el).color))
-    const bg = lum(rgb(getComputedStyle(document.body).backgroundColor))
-    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+test.describe('tela baixa (844×390): lista comum', () => {
+  test.use({ viewport: { width: 844, height: 390 } })
+
+  test('sem sticky nem recorte, e o primeiro CTA é alcançável', async ({ page }) => {
+    await page.goto(PATH)
+    const first = page.locator('main article').first()
+    await expect(first).toHaveCSS('position', 'static')
+    await expect(first.locator('[data-sheet-overlay]')).toBeHidden()
+    // Nada cortado: o conteúdo cabe na folha
+    expect(await first.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true)
+    const cta = first.getByRole('link')
+    await cta.scrollIntoViewIfNeeded()
+    await expect(cta).toBeInViewport()
+    await expect.poll(() => isHittable(cta)).toBe(true)
   })
-  expect(ratio).toBeGreaterThanOrEqual(4.5)
 })
 
 test('/pt-BR/cases: cliente na folha e CTAs com texto único', async ({ page }) => {
