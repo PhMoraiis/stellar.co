@@ -21,7 +21,7 @@ export default function Stats() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
         >
-          <h1 className="text-2xl md:text-4xl lg:text-6xl font-movatif font-normal text-[#333] space-y-3">
+          <h2 className="text-2xl md:text-4xl lg:text-6xl font-movatif font-normal text-[#333] space-y-3">
             {dict.solutions.h1}
             <motion.span
               className="inline-flex items-center justify-center mx-2 px-4 py-2 bg-[#222] text-white rounded-full"
@@ -55,7 +55,7 @@ export default function Stats() {
               <ArrowLeftRight className="size-6 lg:size-8 text-primaryds mr-2" />{' '}
               {dict.solutions.span5}
             </motion.span>
-          </h1>
+          </h2>
         </motion.div>
       </div>
     </div>

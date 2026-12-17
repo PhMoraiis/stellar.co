@@ -21,7 +21,7 @@ export const seoConfig = {
   ],
   author: 'Stellar Studio',
   social: {
-    linkedin: 'https://www.linkedin.com/company/stellar-studio',
+    linkedin: 'https://www.linkedin.com/company/stellarstudiobr',
     instagram: 'https://www.instagram.com/stellarstudio.br/'
   },
   openGraph: {

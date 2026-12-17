@@ -17,10 +17,10 @@ const FastAbout = () => {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <h4 className="text-2xl font-medium uppercase mb-4 flex items-center">
+          <p className="text-2xl font-medium uppercase mb-4 flex items-center">
             {dict.about.titulo}
              <span className="text-white text-2xl">.</span>
-          </h4>
+          </p>
           <h2 className="text-4xl md:text-6xl font-movatif">
           {dict.about.text}
           </h2>

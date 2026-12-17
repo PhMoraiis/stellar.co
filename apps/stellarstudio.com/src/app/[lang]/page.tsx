@@ -12,12 +12,14 @@ export default async function Home() {
   return (
     <>
       <Header />
-      <Hero />
-      <FastAbout />
-      <Stats />
-      <Pricing />
-      <FAQ />
-      <PreFooter />
+      <main>
+        <Hero />
+        <FastAbout />
+        <Stats />
+        <Pricing />
+        <FAQ />
+        <PreFooter />
+      </main>
       <Footer />
       <ScrollToTop />
     </>

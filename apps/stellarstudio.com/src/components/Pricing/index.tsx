@@ -219,7 +219,7 @@ const OptionSelector = <T extends string>({
   onSelect,
 }: OptionSelectorProps<T>) => (
   <div className="mb-12">
-    <h2 className="text-xl font-semibold mb-6 text-gray-300">{title}</h2>
+    <h3 className="text-xl font-semibold mb-6 text-gray-300">{title}</h3>
     <div className="flex flex-wrap gap-4">
       {options.map(({ key, label }) => (
         <Button
@@ -248,7 +248,7 @@ const ExtrasSelector = ({
   onToggle,
 }: ExtrosSelectorProps) => (
   <div className="mb-12">
-    <h2 className="text-xl font-semibold mb-6 text-gray-300">{title}</h2>
+    <h3 className="text-xl font-semibold mb-6 text-gray-300">{title}</h3>
     <div className="flex flex-wrap gap-4">
       {extras.map(({ key, label }) => (
         <Button
@@ -453,12 +453,12 @@ const ContactSection = ({
     >
       <div className="flex items-end justify-between">
         <div className="flex flex-col gap-2">
-          <h2 className="text-orange-500 font-movatif text-lg">
+          <span className="text-orange-500 font-movatif text-lg">
             {dict.pricing.contact}
-          </h2>
-          <h3 className="text-black font-movatif text-lg max-w-[180px] leading-tight">
+          </span>
+          <span className="text-black font-movatif text-lg max-w-[180px] leading-tight">
           {dict.pricing.h3Contact}
-          </h3>
+          </span>
         </div>
         <div className="flex items-end">
           <ArrowUpRight className="size-6" />

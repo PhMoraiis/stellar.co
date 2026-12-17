@@ -1,38 +1,29 @@
 import type { MetadataRoute } from 'next'
 
+const baseUrl = 'https://stellarbr.studio'
+
+// Só URLs canônicas e indexáveis: a raiz redireciona e âncoras (#) são ignoradas pelos buscadores
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://stellarbr.studio'
-  
+  const languages = {
+    'pt-BR': `${baseUrl}/pt-BR`,
+    en: `${baseUrl}/en`,
+    'x-default': baseUrl,
+  }
+
   return [
     {
-      url: baseUrl,
+      url: `${baseUrl}/pt-BR`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
+      alternates: { languages },
     },
     {
-      url: `${baseUrl}/#about`,
+      url: `${baseUrl}/en`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#solutions`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#faq`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
+      alternates: { languages },
     },
   ]
 }
