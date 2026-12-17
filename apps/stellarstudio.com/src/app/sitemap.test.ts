@@ -16,10 +16,16 @@ describe('sitemap', () => {
     expect(u.filter((x) => x.startsWith(`${B}/pt-BR/servicos/`))).toHaveLength(6)
   })
 
-  it('exclui cases e privacidade com o env desligado', () => {
+  it('inclui a listagem e os cases publicados', () => {
     vi.stubEnv('PRIVACY_POLICY_REVIEWED', '')
     const u = urls()
-    expect(u.some((x) => x.includes('/cases'))).toBe(false)
+    for (const p of ['/pt-BR/cases', '/en/cases', '/pt-BR/cases/lumi-care', '/en/cases/hook-asaas', '/pt-BR/cases/pathway'])
+      expect(u).toContain(B + p)
+  })
+
+  it('exclui privacidade com o env desligado', () => {
+    vi.stubEnv('PRIVACY_POLICY_REVIEWED', '')
+    const u = urls()
     expect(u.some((x) => x.includes('/privacidade') || x.includes('/privacy'))).toBe(false)
   })
 

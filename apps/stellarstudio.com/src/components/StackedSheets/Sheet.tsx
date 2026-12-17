@@ -2,6 +2,7 @@
 
 import { ArrowRight } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { RefObject } from 'react'
 import GrainGradient from '@/components/GrainGradient'
@@ -21,6 +22,8 @@ export type SheetItem = {
   ctaLabel: string
   tone: SheetTone
   gradient?: [string, string]
+  /** Capa do case: substitui o degradê quando existe. */
+  cover?: string
 }
 
 type ToneClasses = {
@@ -112,7 +115,12 @@ export default function Sheet({
           )}
           <h2
             id={`${item.id}-title`}
-            className="font-movatif text-4xl uppercase leading-none sm:text-6xl lg:text-7xl"
+            className={`font-movatif uppercase leading-none ${
+              // Títulos de case são frases: tamanho menor para caber na primeira tela
+              item.title.length > 24
+                ? 'text-3xl sm:text-4xl lg:text-5xl'
+                : 'text-4xl sm:text-6xl lg:text-7xl'
+            }`}
           >
             {item.title}
             <span className={tone.dot}>.</span>
@@ -136,7 +144,17 @@ export default function Sheet({
           </Link>
         </div>
 
-        {item.gradient && (
+        {item.cover ? (
+          <div className="relative min-h-48 flex-1 overflow-hidden rounded-3xl stack:min-h-0">
+            <Image
+              src={item.cover}
+              alt=""
+              fill
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : item.gradient && (
           <GrainGradient
             from={item.gradient[0]}
             to={item.gradient[1]}

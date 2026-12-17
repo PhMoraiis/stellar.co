@@ -14,13 +14,15 @@ const ok = [
   '/pt-BR/servicos/site-institucional',
   '/en/services/institutional-website',
   '/pt-BR/cases',
-  '/en/cases/coming-soon-1',
+  '/en/cases/hook-asaas',
+  '/pt-BR/cases/pathway',
 ]
 const notFound = [
   '/en/servicos',
   '/pt-BR/services',
   '/pt-BR/servicos/nao-existe',
-  '/en/cases/em-breve-1',
+  '/pt-BR/cases/em-breve-1',
+  '/en/cases/coming-soon-1',
   '/pt-BR/privacidade',
 ]
 
@@ -38,12 +40,20 @@ for (const path of notFound) {
   })
 }
 
-for (const path of ['/pt-BR/cases', '/pt-BR/cases/em-breve-1']) {
-  test(`noindex em ${path}`, async ({ request }) => {
+for (const path of ['/pt-BR/cases', '/en/cases/lumi-care']) {
+  test(`indexável em ${path}`, async ({ request }) => {
     const html = await (await request.get(path, { headers: GOOGLEBOT })).text()
-    expect(html).toContain(NOINDEX)
+    expect(html).not.toContain(NOINDEX)
   })
 }
+
+test('sitemap lista os cases publicados', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text()
+  for (const slug of ['lumi-care', 'hook-asaas', 'pathway']) {
+    expect(xml).toContain(`/pt-BR/cases/${slug}`)
+    expect(xml).toContain(`/en/cases/${slug}`)
+  }
+})
 
 test('serviço é indexável e tem hreflang x-default', async ({ request }) => {
   const html = await (

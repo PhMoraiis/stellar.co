@@ -15,9 +15,9 @@ export const SERVICE_SLUGS: Record<ServiceId, Slugs> = {
 }
 
 export const CASE_SLUGS: Record<string, Slugs> = {
-  'case-1': { 'pt-BR': 'em-breve-1', en: 'coming-soon-1' },
-  'case-2': { 'pt-BR': 'em-breve-2', en: 'coming-soon-2' },
-  'case-3': { 'pt-BR': 'em-breve-3', en: 'coming-soon-3' },
+  'lumi-care': { 'pt-BR': 'lumi-care', en: 'lumi-care' },
+  'hook-asaas': { 'pt-BR': 'hook-asaas', en: 'hook-asaas' },
+  pathway: { 'pt-BR': 'pathway', en: 'pathway' },
 }
 
 export function serviceIdFromSlug(lang: Lang, slug: string): ServiceId | undefined {

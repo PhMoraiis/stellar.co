@@ -130,9 +130,10 @@ function caseSheets(lang: Lang, dict: Dictionary): SheetItem[] {
     // Placeholders têm o mesmo título: o número deixa cada link distinto (WCAG 2.4.4)
     ctaLabel: c.placeholder
       ? `${dict.listing.seeCasePlaceholder} ${String(i + 1).padStart(2, '0')}`
-      : `${dict.listing.seeCase} ${c.title[lang]}`,
+      : `${dict.listing.seeCase} ${c.client[lang]}`,
     tone: TONES[i % TONES.length],
     gradient: c.gradient,
+    cover: c.cover,
   }))
 }
 

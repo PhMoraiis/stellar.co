@@ -18,7 +18,7 @@ describe('route builders', () => {
     expect(homePath('pt-BR', 'pricing')).toBe('/pt-BR#pricing')
     expect(servicePath('en', 'site-institucional')).toBe('/en/services/institutional-website')
     expect(sectionPath('pt-BR', 'privacy')).toBe('/pt-BR/privacidade')
-    expect(casePath('en', 'case-2')).toBe('/en/cases/coming-soon-2')
+    expect(casePath('en', 'hook-asaas')).toBe('/en/cases/hook-asaas')
   })
 
   it('resolves section segments per language', () => {
@@ -39,7 +39,7 @@ describe('route builders', () => {
 describe('translatePath', () => {
   it('translates service and case slugs', () => {
     expect(translatePath('/pt-BR/servicos/site-institucional', 'en')).toBe('/en/services/institutional-website')
-    expect(translatePath('/en/cases/coming-soon-2', 'pt-BR')).toBe('/pt-BR/cases/em-breve-2')
+    expect(translatePath('/en/cases/pathway', 'pt-BR')).toBe('/pt-BR/cases/pathway')
     expect(translatePath('/pt-BR/privacidade', 'en')).toBe('/en/privacy')
   })
 

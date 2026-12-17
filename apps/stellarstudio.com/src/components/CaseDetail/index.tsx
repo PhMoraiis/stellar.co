@@ -111,11 +111,28 @@ export default async function CaseDetail({
                         href={casePath(lang, o.id)}
                         className="group relative flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-2xl p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryds"
                       >
-                        <GrainGradient
-                          from={o.gradient[0]}
-                          to={o.gradient[1]}
-                          className="absolute inset-0"
-                        />
+                        {o.cover ? (
+                          <>
+                            <Image
+                              src={o.cover}
+                              alt=""
+                              fill
+                              sizes="(min-width: 768px) 33vw, 100vw"
+                              className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            {/* Véu escuro para o texto branco manter contraste sobre a imagem */}
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/10"
+                            />
+                          </>
+                        ) : (
+                          <GrainGradient
+                            from={o.gradient[0]}
+                            to={o.gradient[1]}
+                            className="absolute inset-0"
+                          />
+                        )}
                         <span className="relative text-sm uppercase">
                           {o.client[lang]}
                         </span>

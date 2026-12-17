@@ -20,6 +20,13 @@ Projetos típicos duram de 1 a 3 meses, incluindo planejamento, design, desenvol
 - [Branding](https://stellarbr.studio/pt-BR/servicos/branding)
 - [Design de Produto UX/UI](https://stellarbr.studio/pt-BR/servicos/design-de-produto-ux-ui)
 
+## Cases
+
+- [Todos os cases](https://stellarbr.studio/pt-BR/cases): projetos desenvolvidos pela Stellar Studio
+- [Lumi Care](https://stellarbr.studio/pt-BR/cases/lumi-care): site para corretora de seguros, com cotação online e blog
+- [Hook Asaas](https://stellarbr.studio/pt-BR/cases/hook-asaas): painel para revendas acompanharem pagamentos do Asaas
+- [Pathway](https://stellarbr.studio/pt-BR/cases/pathway): landing page de um aplicativo de finanças pessoais (projeto autoral)
+
 ## Contato
 
 - [E-mail](mailto:hello@stellarbr.studio): hello@stellarbr.studio
