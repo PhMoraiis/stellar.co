@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
-const DIR = join(process.cwd(), '.next', 'static', 'chunks')
+const DIR = join(process.cwd(), process.env.NEXT_DIST_DIR || '.next', 'static', 'chunks')
 const NEEDLES = [
   'Uma página objetiva para apresentar seu negócio e receber contatos.',
   'A focused page to present your business and receive inquiries.',

@@ -12,6 +12,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm exec next build && pnpm exec next start -p 3200',
+    env: { NEXT_DIST_DIR: '.next-e2e' },
     url: 'http://localhost:3200',
     timeout: 300_000,
     reuseExistingServer: false,
