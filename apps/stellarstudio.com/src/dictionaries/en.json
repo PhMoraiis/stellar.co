@@ -82,6 +82,54 @@
     "footer": {
       "copyright": "Copyright ©2026 Stellar Studio. All rights reserved.",
       "location": "Brasília, BR"
+    },
+    "contact": {
+      "title": "Shall we put together your quote?",
+      "text": "Book a call or reach us directly on WhatsApp or by email.",
+      "calButton": "Book a call",
+      "direct": "Direct contact",
+      "whatsappLabel": "WhatsApp",
+      "whatsappNumber": "+55 61 99289-8846",
+      "emailLabel": "Email"
+    },
+    "quoteForm": {
+      "title": "Quote request",
+      "name": "Name",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "optional": "(optional)",
+      "service": "Service",
+      "serviceUnsure": "Not sure yet",
+      "budget": "Estimated budget",
+      "budgetPlaceholder": "Select a range",
+      "budgetOptions": {
+        "ate-1k": "Up to R$ 1k",
+        "1k-5k": "R$ 1–5k",
+        "5k-15k": "R$ 5–15k",
+        "15k-mais": "Over R$ 15k",
+        "nao-sei": "Not sure"
+      },
+      "message": "Message",
+      "messageHint": "Tell us about the project (20 to 2,000 characters).",
+      "honeypot": "Do not fill in this field",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "privacyNotice": "We use your data only to reply to this quote request. See our {link}.",
+      "privacyLink": "Privacy Policy",
+      "successTitle": "Request sent!",
+      "successText": "Thanks for reaching out. We will reply to the email you provided.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email.",
+        "tooShort": "Text is too short.",
+        "tooLong": "Text is too long.",
+        "invalid": "Invalid value."
+      },
+      "status": {
+        "invalid": "Please review the highlighted fields.",
+        "error": "We couldn't send it right now. Reach us on WhatsApp or by email:",
+        "rate_limited": "Too many submissions in a short time. Try again in a few minutes or reach us on WhatsApp or by email:",
+        "disabled": "The form is unavailable right now. Reach us on WhatsApp or by email:"
+      }
     }
-    
   }

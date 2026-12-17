@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Breadcrumbs from '@/components/Breadcrumbs'
+import ContactBlock from '@/components/ContactBlock'
 import PageShell from '@/components/PageShell'
 import { CASES, getCaseBySlug } from '@/content/cases'
 import { getServiceBySlug, SERVICES } from '@/content/services'
 import { isLang, LANGS, type Lang } from '@/lib/i18n'
 import { buildPageMetadata } from '@/lib/metadata'
-import { localizedPaths, SECTION_SEGMENTS, sectionFromSegment, sectionPath } from '@/lib/routes'
+import {
+  casePath,
+  localizedPaths,
+  SECTION_SEGMENTS,
+  sectionFromSegment,
+  sectionPath,
+  servicePath,
+} from '@/lib/routes'
 
 export const dynamicParams = false
 
@@ -76,6 +84,12 @@ export default async function DetailPage({ params }: { params: P }) {
   const parent = isService
     ? { name: r.lang === 'en' ? 'Services' : 'Serviços', href: sectionPath(r.lang, 'services') }
     : { name: 'Cases', href: sectionPath(r.lang, 'cases') }
+  const defaultService = isService
+    ? r.service.id
+    : (r.item.services[0] ?? 'unsure')
+  const page = isService
+    ? servicePath(r.lang, r.service.id)
+    : casePath(r.lang, r.item.id)
 
   return (
     <PageShell>
@@ -90,6 +104,8 @@ export default async function DetailPage({ params }: { params: P }) {
         />
         <h1 className="mt-6 text-4xl font-bold">{name}</h1>
       </div>
+      {/* O bloco de contato é sempre o último da página */}
+      <ContactBlock lang={r.lang} defaultService={defaultService} page={page} />
     </PageShell>
   )
 }

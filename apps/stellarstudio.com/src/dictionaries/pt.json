@@ -82,6 +82,54 @@
     "footer": {
       "copyright": "Copyright ©2026 Stellar Studio. Todos os direitos reservados.",
       "location": "Brasília, BR"
+    },
+    "contact": {
+      "title": "Vamos fazer seu orçamento?",
+      "text": "Agende uma conversa ou fale com a gente direto pelo WhatsApp ou e-mail.",
+      "calButton": "Agendar uma call",
+      "direct": "Contato direto",
+      "whatsappLabel": "WhatsApp",
+      "whatsappNumber": "+55 61 99289-8846",
+      "emailLabel": "E-mail"
+    },
+    "quoteForm": {
+      "title": "Pedido de orçamento",
+      "name": "Nome",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp",
+      "optional": "(opcional)",
+      "service": "Serviço",
+      "serviceUnsure": "Não sei ainda",
+      "budget": "Orçamento estimado",
+      "budgetPlaceholder": "Selecione uma faixa",
+      "budgetOptions": {
+        "ate-1k": "Até R$ 1 mil",
+        "1k-5k": "R$ 1–5 mil",
+        "5k-15k": "R$ 5–15 mil",
+        "15k-mais": "Acima de R$ 15 mil",
+        "nao-sei": "Não sei"
+      },
+      "message": "Mensagem",
+      "messageHint": "Conte sobre o projeto (20 a 2.000 caracteres).",
+      "honeypot": "Não preencha este campo",
+      "submit": "Enviar pedido",
+      "submitting": "Enviando…",
+      "privacyNotice": "Usamos seus dados só para responder a este pedido de orçamento. Veja a {link}.",
+      "privacyLink": "Política de Privacidade",
+      "successTitle": "Pedido enviado!",
+      "successText": "Obrigado pelo contato. Vamos responder no e-mail informado.",
+      "errors": {
+        "required": "Campo obrigatório.",
+        "email": "Informe um e-mail válido.",
+        "tooShort": "Texto muito curto.",
+        "tooLong": "Texto muito longo.",
+        "invalid": "Valor inválido."
+      },
+      "status": {
+        "invalid": "Revise os campos destacados.",
+        "error": "Não foi possível enviar agora. Fale com a gente pelo WhatsApp ou e-mail:",
+        "rate_limited": "Muitos envios em pouco tempo. Tente de novo em alguns minutos ou fale com a gente pelo WhatsApp ou e-mail:",
+        "disabled": "O formulário está indisponível no momento. Fale com a gente pelo WhatsApp ou e-mail:"
+      }
     }
-    
   }
