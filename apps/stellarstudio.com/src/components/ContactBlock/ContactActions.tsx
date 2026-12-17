@@ -36,7 +36,7 @@ export default function ContactActions({
         data-cal-namespace="30min"
         data-cal-link="stellar-studio/30min"
         data-cal-config='{"layout":"month_view"}'
-        className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primaryds px-6 py-3 font-medium text-white transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primaryds px-6 py-3 font-medium text-[#171718] transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {calLabel}
         <ArrowRight className="size-4" aria-hidden="true" />

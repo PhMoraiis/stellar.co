@@ -100,7 +100,7 @@ export default async function ServiceDetail({
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#orcamento"
-              className="inline-flex items-center gap-2 rounded-full bg-primaryds px-6 py-3 font-medium text-white transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryds"
+              className="inline-flex items-center gap-2 rounded-full bg-primaryds px-6 py-3 font-medium text-[#171718] transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryds"
             >
               {t.requestQuote}
               <ArrowDown className="size-4" aria-hidden="true" />
