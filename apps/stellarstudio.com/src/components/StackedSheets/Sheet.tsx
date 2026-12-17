@@ -97,21 +97,14 @@ export default function Sheet({
       style={active ? { scale } : undefined}
       className={`flex min-h-svh origin-top flex-col stack:sticky stack:top-0 stack:h-svh stack:overflow-hidden ${tone.sheet}`}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 pt-28 pb-10 stack:min-h-0 md:gap-8 md:pt-32 md:pb-16">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 pt-24 pb-10 stack:min-h-0 md:gap-6 md:pb-16">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm font-medium uppercase tracking-wide">
           <span className="font-movatif">{item.number}</span>
           {item.meta.length > 0 && <p className={tone.muted}>{item.meta.join(' · ')}</p>}
         </div>
 
-        {item.gradient && (
-          <GrainGradient
-            from={item.gradient[0]}
-            to={item.gradient[1]}
-            className="min-h-48 flex-1 rounded-3xl stack:min-h-0"
-          />
-        )}
-
-        <div className={item.gradient ? '' : 'mt-auto'}>
+        {/* Conteúdo no topo: a primeira folha precisa aparecer sem rolar */}
+        <div>
           {item.label && (
             <p className={`mb-3 text-sm font-medium uppercase tracking-wide ${tone.muted}`}>
               {item.label}
@@ -119,7 +112,7 @@ export default function Sheet({
           )}
           <h2
             id={`${item.id}-title`}
-            className="font-movatif text-4xl uppercase leading-none sm:text-6xl lg:text-8xl"
+            className="font-movatif text-4xl uppercase leading-none sm:text-6xl lg:text-7xl"
           >
             {item.title}
             <span className={tone.dot}>.</span>
@@ -142,6 +135,14 @@ export default function Sheet({
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>
+
+        {item.gradient && (
+          <GrainGradient
+            from={item.gradient[0]}
+            to={item.gradient[1]}
+            className="min-h-48 flex-1 rounded-3xl stack:min-h-0"
+          />
+        )}
       </div>
 
       {next && (

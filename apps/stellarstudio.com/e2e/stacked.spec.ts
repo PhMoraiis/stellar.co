@@ -218,3 +218,28 @@ test('/en/cases tem 3 folhas', async ({ page }) => {
   await expect(page.locator('main ol > li > article')).toHaveCount(3)
   await expect(page.getByRole('link', { name: /^See case/ })).toHaveCount(3)
 })
+
+// Ao abrir a página, a primeira folha já mostra título, resumo e tags, sem precisar rolar.
+// O botão também aparece numa tela de notebook comum (1440×900) e no celular.
+for (const path of ['/pt-BR/servicos', '/pt-BR/cases']) {
+  test(`${path}: primeira folha visível ao abrir, sem rolar`, async ({ page }, testInfo) => {
+    if (testInfo.project.name === 'desktop') await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(path)
+    const first = page.locator('main article').first()
+    await expect(first.locator('h2')).toBeInViewport({ ratio: 1 })
+    await expect(first.locator('h2 + p')).toBeInViewport({ ratio: 1 })
+    await expect(first.getByRole('link')).toBeInViewport({ ratio: 1 })
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
+
+  test(`${path}: em 1280×720, título, resumo e tags da primeira folha visíveis`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'só desktop')
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.goto(path)
+    const first = page.locator('main article').first()
+    await expect(first.locator('h2')).toBeInViewport({ ratio: 1 })
+    await expect(first.locator('h2 + p')).toBeInViewport({ ratio: 1 })
+    const tags = first.locator('h2 ~ ul')
+    if (await tags.count()) await expect(tags).toBeInViewport()
+  })
+}

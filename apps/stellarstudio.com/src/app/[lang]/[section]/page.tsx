@@ -152,17 +152,17 @@ function Listing({
 
   return (
     <>
-      <div className="mx-auto max-w-6xl px-6 pt-32 pb-16 md:pb-24">
+      <div className="mx-auto max-w-6xl px-6 pt-28 pb-8 md:pt-32 md:pb-12">
         <Breadcrumbs
           lang={lang}
           items={[{ name: t.home, href: homePath(lang) }, { name: title }]}
         />
-        <header className="mt-10 max-w-3xl">
-          <h1 className="font-movatif text-5xl uppercase leading-none md:text-8xl">
+        <header className="mt-6 max-w-3xl">
+          <h1 className="font-movatif text-5xl uppercase leading-none md:text-7xl">
             {title}
             <span className="text-primaryds">.</span>
           </h1>
-          <p className="mt-6 text-lg text-zinc-600 md:text-xl">{lead}</p>
+          <p className="mt-4 text-lg text-zinc-600 md:text-xl">{lead}</p>
         </header>
       </div>
       <StackedSheets items={items} />
