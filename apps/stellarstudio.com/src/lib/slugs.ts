@@ -8,7 +8,7 @@ type Slugs = Record<Lang, string>
 export const SERVICE_SLUGS: Record<ServiceId, Slugs> = {
   'landing-page': { 'pt-BR': 'landing-page', en: 'landing-page' },
   'site-institucional': { 'pt-BR': 'site-institucional', en: 'institutional-website' },
-  'sistema-web': { 'pt-BR': 'sistema-web', en: 'web-system' },
+  'sistema-web': { 'pt-BR': 'softwares', en: 'software' },
   'social-media': { 'pt-BR': 'social-media', en: 'social-media' },
   branding: { 'pt-BR': 'branding', en: 'branding' },
   'ux-ui': { 'pt-BR': 'design-de-produto-ux-ui', en: 'product-design-ux-ui' },

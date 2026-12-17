@@ -35,12 +35,12 @@ const TEXT: Record<SectionId, Record<Lang, { title: string; description: string 
     'pt-BR': {
       title: 'Serviços',
       description:
-        'Conheça os serviços da Stellar Studio: landing pages, sites institucionais, sistemas web, social media, branding e design de produto.',
+        'Conheça os serviços da Stellar Studio: landing pages, sites institucionais, softwares, social media, branding e design de produto.',
     },
     en: {
       title: 'Services',
       description:
-        'Explore Stellar Studio services: landing pages, institutional websites, web systems, social media, branding and product design.',
+        'Explore Stellar Studio services: landing pages, institutional websites, software, social media, branding and product design.',
     },
   },
   cases: {

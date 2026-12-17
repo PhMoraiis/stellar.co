@@ -317,11 +317,11 @@ export const SERVICES: Service[] = [
     featured: true,
     order: 3,
     icon: 'LayoutDashboard',
-    name: { 'pt-BR': 'Sistema Web', en: 'Web System' },
+    name: { 'pt-BR': 'Softwares', en: 'Software' },
     tagline: {
       'pt-BR':
-        'Sistemas sob medida para digitalizar os processos do seu negócio.',
-      en: 'Tailor-made systems to digitize your business processes.',
+        'Softwares sob medida para digitalizar os processos do seu negócio.',
+      en: 'Tailor-made software to digitize your business processes.',
     },
     tags: {
       'pt-BR': ['Dashboards', 'Integrações', 'Autenticação'],
@@ -329,12 +329,12 @@ export const SERVICES: Service[] = [
     },
     summary: {
       'pt-BR':
-        'Para negócios com processos que precisam ser digitalizados. Desenvolvemos sistemas e aplicações web customizadas.\n\nO projeto começa com uma discovery call, e o prazo é negociado conforme o escopo.',
-      en: 'For businesses with processes that need to be digitized. We build custom web systems and applications.\n\nThe project starts with a discovery call, and the timeline is agreed according to the scope.',
+        'Para negócios com processos que precisam ser digitalizados. Desenvolvemos softwares e aplicações web sob medida.\n\nO projeto começa com uma discovery call, e o prazo é negociado conforme o escopo.',
+      en: 'For businesses with processes that need to be digitized. We build custom software and web applications.\n\nThe project starts with a discovery call, and the timeline is agreed according to the scope.',
     },
     includes: {
       'pt-BR': [
-        'Sistemas e aplicações web customizadas',
+        'Softwares e aplicações web sob medida',
         'Dashboards e painéis administrativos',
         'Integrações de API (pagamentos, CRM...)',
         'Autenticação e gestão de usuários',
@@ -342,7 +342,7 @@ export const SERVICES: Service[] = [
         'Suporte pós-entrega por 30 dias',
       ],
       en: [
-        'Custom web systems and applications',
+        'Custom software and web applications',
         'Dashboards and admin panels',
         'API integrations (payments, CRM...)',
         'Authentication and user management',
@@ -388,11 +388,11 @@ export const SERVICES: Service[] = [
       'pt-BR': [
         {
           q: 'Quanto tempo demora um projeto típico?',
-          a: 'O prazo varia conforme a complexidade, mas projetos típicos duram entre 1 e 3 meses, incluindo etapas de planejamento, design, desenvolvimento e testes. Para o Sistema Web, o prazo é negociado.',
+          a: 'O prazo varia conforme a complexidade, mas projetos típicos duram entre 1 e 3 meses, incluindo etapas de planejamento, design, desenvolvimento e testes. Para softwares, o prazo é negociado.',
         },
         {
           q: 'Preciso de uma conversa antes da proposta?',
-          a: 'Sim. O Sistema Web requer uma discovery call para entendermos o seu processo.',
+          a: 'Sim. Projetos de software começam com uma discovery call para entendermos o seu processo.',
         },
         {
           q: 'Que tipo de suporte posso esperar após a entrega?',
@@ -403,11 +403,11 @@ export const SERVICES: Service[] = [
       en: [
         {
           q: 'How long does a typical project take?',
-          a: 'The timeframe varies depending on the complexity, but typical projects last between 1 and 3 months, including planning, design, development and testing stages. For the Web System, the timeline is agreed per project.',
+          a: 'The timeframe varies depending on the complexity, but typical projects last between 1 and 3 months, including planning, design, development and testing stages. For software projects, the timeline is agreed per project.',
         },
         {
           q: 'Do I need a conversation before the proposal?',
-          a: 'Yes. The Web System requires a discovery call so we can understand your process.',
+          a: 'Yes. Software projects start with a discovery call so we can understand your process.',
         },
         {
           q: 'What kind of support can I expect after delivery?',
@@ -418,14 +418,14 @@ export const SERVICES: Service[] = [
     },
     seo: {
       'pt-BR': {
-        title: 'Sistema Web sob medida | Stellar Studio',
+        title: 'Softwares sob medida | Stellar Studio',
         description:
-          'Sistemas e aplicações web customizadas, com dashboards, integrações de API e autenticação. Prazo negociado. Peça um orçamento.',
+          'Softwares e aplicações web sob medida, com dashboards, integrações de API e autenticação. Prazo negociado. Peça um orçamento.',
       },
       en: {
-        title: 'Custom Web System | Stellar Studio',
+        title: 'Custom Software | Stellar Studio',
         description:
-          'Custom web systems and applications with dashboards, API integrations and authentication. Timeline agreed per project. Request a quote.',
+          'Custom software and web applications with dashboards, API integrations and authentication. Timeline agreed per project. Request a quote.',
       },
     },
   },
