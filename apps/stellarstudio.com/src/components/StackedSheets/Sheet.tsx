@@ -11,6 +11,8 @@ export type SheetTone = 'light' | 'dark' | 'accent'
 export type SheetItem = {
   id: string
   number: string
+  /** Rótulo pequeno acima do título (cliente, nos cases). */
+  label?: string
   title: string
   tagline: string
   tags: string[]
@@ -99,6 +101,11 @@ export default function Sheet({
         )}
 
         <div className={item.gradient ? '' : 'mt-auto'}>
+          {item.label && (
+            <p className={`mb-3 text-sm font-medium uppercase tracking-wide ${tone.muted}`}>
+              {item.label}
+            </p>
+          )}
           <h2
             id={`${item.id}-title`}
             className="font-movatif text-4xl uppercase leading-none sm:text-6xl lg:text-8xl"

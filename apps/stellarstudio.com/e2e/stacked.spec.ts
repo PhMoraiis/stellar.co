@@ -116,6 +116,44 @@ test.describe(PATH, () => {
   })
 })
 
+test('breadcrumb legível sobre o fundo da página (AA)', async ({ page }) => {
+  await page.goto(PATH)
+  const link = page.getByRole('navigation', { name: 'Trilha de navegação' }).getByRole('link')
+  await expect(link).toHaveText('Início')
+  const ratio = await link.evaluate((el) => {
+    // O Chrome devolve oklch() no computed style; o canvas converte qualquer cor CSS para sRGB
+    const ctx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+    const rgb = (css: string) => {
+      ctx.clearRect(0, 0, 1, 1)
+      ctx.fillStyle = css
+      ctx.fillRect(0, 0, 1, 1)
+      return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)]
+    }
+    const lum = ([r, g, b]: number[]) => {
+      const lin = (c: number) => {
+        const s = c / 255
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+      }
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    const fg = lum(rgb(getComputedStyle(el).color))
+    const bg = lum(rgb(getComputedStyle(document.body).backgroundColor))
+    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+  })
+  expect(ratio).toBeGreaterThanOrEqual(4.5)
+})
+
+test('/pt-BR/cases: cliente na folha e CTAs com texto único', async ({ page }) => {
+  await page.goto('/pt-BR/cases')
+  const articles = page.locator('main ol > li > article')
+  await expect(articles).toHaveCount(3)
+  await expect(articles.locator('p', { hasText: /^Case em breve$/ })).toHaveCount(3)
+  const ctas = await articles.getByRole('link').allInnerTexts()
+  const labels = ctas.map((t) => t.replace(/\s+/g, ' ').trim())
+  expect(labels).toEqual(['Ver case em breve 01', 'Ver case em breve 02', 'Ver case em breve 03'])
+  expect(new Set(labels).size).toBe(labels.length)
+})
+
 test('/en/cases tem 3 folhas', async ({ page }) => {
   await page.goto('/en/cases')
   await expect(page.locator('h1')).toHaveCount(1)

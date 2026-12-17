@@ -18,16 +18,17 @@ export default function Breadcrumbs({ lang, items }: { lang: Lang; items: Item[]
     })),
   }
 
+  // Todos os usos ficam sobre o fundo claro da página: zinc-600 dá ~6,8:1 (AA)
   return (
     <>
       <nav aria-label={lang === 'en' ? 'Breadcrumb' : 'Trilha de navegação'}>
-        <ol className="flex flex-wrap items-center gap-2 text-sm text-white/60">
+        <ol className="flex flex-wrap items-center gap-2 text-sm text-zinc-600">
           {items.map((item, i) => {
             const last = i === items.length - 1
             return (
               <li key={`${item.name}-${i}`} className="flex items-center gap-2">
                 {item.href && !last ? (
-                  <Link href={item.href} className="hover:text-white">
+                  <Link href={item.href} className="transition-colors hover:text-zinc-900">
                     {item.name}
                   </Link>
                 ) : (

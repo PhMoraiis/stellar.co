@@ -160,6 +160,7 @@
     "casesLead": "Projects we have built with our clients. New cases will be published soon.",
     "seeService": "See service",
     "seeCase": "See case",
+    "seeCasePlaceholder": "See case coming soon",
     "home": "Home"
   }
 }

@@ -120,12 +120,16 @@ function caseSheets(lang: Lang, dict: Dictionary): SheetItem[] {
   return sorted.map((c, i) => ({
     id: c.id,
     number: sheetNumber(i, sorted.length),
+    label: c.client[lang],
     title: c.title[lang],
     tagline: c.excerpt[lang],
     tags: [],
     meta: c.services.map((id) => getService(id).name[lang]),
     href: casePath(lang, c.id),
-    ctaLabel: `${dict.listing.seeCase} ${c.title[lang]}`,
+    // Placeholders têm o mesmo título: o número deixa cada link distinto (WCAG 2.4.4)
+    ctaLabel: c.placeholder
+      ? `${dict.listing.seeCasePlaceholder} ${String(i + 1).padStart(2, '0')}`
+      : `${dict.listing.seeCase} ${c.title[lang]}`,
     tone: TONES[i % TONES.length],
     gradient: c.gradient,
   }))
