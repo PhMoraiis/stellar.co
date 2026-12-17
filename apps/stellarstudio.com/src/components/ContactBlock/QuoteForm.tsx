@@ -158,6 +158,9 @@ export default function QuoteForm({
   return (
     <form
       ref={formRef}
+      // Sem JS (ou antes da hidratação) um envio nativo nunca pode ser GET:
+      // os dados pessoais iriam para a URL, logs e histórico
+      method="post"
       onSubmit={handleSubmit}
       onChange={e => clearError((e.target as HTMLInputElement).name)}
       noValidate
@@ -337,8 +340,9 @@ export default function QuoteForm({
         </p>
         <button
           type="submit"
-          disabled={pending}
-          aria-disabled={pending}
+          // Desabilitado até a montagem: bloqueia também o envio pelo Enter
+          disabled={pending || !startedAt}
+          aria-disabled={pending || !startedAt}
           className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-white px-6 py-3 font-medium text-[#171718] transition-colors hover:bg-zinc-200 disabled:cursor-wait disabled:opacity-60"
         >
           {pending ? dict.submitting : dict.submit}

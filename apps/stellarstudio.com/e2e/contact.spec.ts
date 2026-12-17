@@ -65,6 +65,28 @@ test.describe('@privacy-on formulário de orçamento', () => {
     )
   })
 
+  test('@privacy-on antes da hidratação o envio é POST e o botão está desabilitado', async ({
+    request,
+  }) => {
+    // HTML do servidor, sem JS: nenhum envio nativo pode virar GET com PII
+    const html = await (await request.get(PAGE)).text()
+    const form = html.match(/<form[^>]*>/)?.[0] ?? ''
+    expect(form).toContain('method="post"')
+    const submit = html.match(/<button[^>]*type="submit"[^>]*>/)?.[0] ?? ''
+    expect(submit).toMatch(/\sdisabled(=""|\s|>)/)
+  })
+
+  test('@privacy-on depois da montagem o botão de envio fica habilitado', async ({
+    page,
+  }) => {
+    await page.goto(PAGE)
+    const form = page.locator('section#orcamento form')
+    await expect(form).toHaveAttribute('method', 'post')
+    await expect(
+      form.getByRole('button', { name: 'Enviar pedido' })
+    ).toBeEnabled()
+  })
+
   test('@privacy-on o honeypot fica fora da árvore de acessibilidade', async ({
     page,
   }) => {
