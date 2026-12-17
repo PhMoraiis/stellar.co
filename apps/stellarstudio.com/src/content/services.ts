@@ -2,6 +2,7 @@
 // Convenção: `summary` é uma única string com parágrafos separados por "\n\n".
 // Nenhum texto deste arquivo traz preço: todos os serviços são "Sob consulta".
 import type { Lang } from '@/lib/i18n'
+import { SERVICE_SLUGS } from '@/lib/slugs'
 import type { Localized, Service, ServiceId, Step } from './types'
 
 export const HIRING_STEPS: Localized<Step[]> = {
@@ -90,7 +91,7 @@ const faqStart: Localized<{ q: string; a: string }> = {
 export const SERVICES: Service[] = [
   {
     id: 'landing-page',
-    slug: { 'pt-BR': 'landing-page', en: 'landing-page' },
+    slug: SERVICE_SLUGS['landing-page'],
     featured: true,
     order: 1,
     icon: 'PanelsTopLeft',
@@ -197,7 +198,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'site-institucional',
-    slug: { 'pt-BR': 'site-institucional', en: 'institutional-website' },
+    slug: SERVICE_SLUGS['site-institucional'],
     featured: true,
     order: 2,
     icon: 'Globe',
@@ -312,7 +313,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'sistema-web',
-    slug: { 'pt-BR': 'sistema-web', en: 'web-system' },
+    slug: SERVICE_SLUGS['sistema-web'],
     featured: true,
     order: 3,
     icon: 'LayoutDashboard',
@@ -430,7 +431,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'social-media',
-    slug: { 'pt-BR': 'social-media', en: 'social-media' },
+    slug: SERVICE_SLUGS['social-media'],
     featured: false,
     order: 4,
     icon: 'Clapperboard',
@@ -549,7 +550,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'branding',
-    slug: { 'pt-BR': 'branding', en: 'branding' },
+    slug: SERVICE_SLUGS['branding'],
     featured: false,
     order: 5,
     icon: 'Sparkles',
@@ -635,7 +636,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'ux-ui',
-    slug: { 'pt-BR': 'design-de-produto-ux-ui', en: 'product-design-ux-ui' },
+    slug: SERVICE_SLUGS['ux-ui'],
     featured: false,
     order: 6,
     icon: 'Figma',

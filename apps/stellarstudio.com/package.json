@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "biome lint",
     "test": "vitest run",
+    "test:bundle": "node scripts/check-bundle.mjs",
     "test:e2e": "playwright test",
     "test:e2e:privacy": "PRIVACY_POLICY_REVIEWED=true playwright test"
   },

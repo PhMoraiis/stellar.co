@@ -1,6 +1,7 @@
 // Textos-base pendentes de revisão do dono.
 import type { Case } from './types'
 import type { Lang } from '@/lib/i18n'
+import { CASE_SLUGS } from '@/lib/slugs'
 
 const CLIENT = { 'pt-BR': 'Case em breve', en: 'Case coming soon' }
 
@@ -43,7 +44,7 @@ export const CASES: Case[] = [
   {
     ...base,
     id: 'case-1',
-    slug: { 'pt-BR': 'em-breve-1', en: 'coming-soon-1' },
+    slug: CASE_SLUGS['case-1'],
     order: 1,
     gradient: ['#E8642B', '#3A1A0E'],
     services: ['site-institucional'],
@@ -51,7 +52,7 @@ export const CASES: Case[] = [
   {
     ...base,
     id: 'case-2',
-    slug: { 'pt-BR': 'em-breve-2', en: 'coming-soon-2' },
+    slug: CASE_SLUGS['case-2'],
     order: 2,
     gradient: ['#2A2A2D', '#0F0F10'],
     services: ['sistema-web'],
@@ -59,7 +60,7 @@ export const CASES: Case[] = [
   {
     ...base,
     id: 'case-3',
-    slug: { 'pt-BR': 'em-breve-3', en: 'coming-soon-3' },
+    slug: CASE_SLUGS['case-3'],
     order: 3,
     gradient: ['#D9C3A5', '#6B5440'],
     services: ['branding'],

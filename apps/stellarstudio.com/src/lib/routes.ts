@@ -1,7 +1,6 @@
-import { getCase, getCaseBySlug } from '@/content/cases'
-import { getService, getServiceBySlug } from '@/content/services'
 import type { ServiceId } from '@/content/types'
 import { LANGS, isLang, type Lang } from '@/lib/i18n'
+import { CASE_SLUGS, SERVICE_SLUGS, caseIdFromSlug, serviceIdFromSlug } from '@/lib/slugs'
 
 export type SectionId = 'services' | 'cases' | 'privacy'
 
@@ -27,11 +26,13 @@ export function sectionPath(lang: Lang, section: SectionId): string {
 }
 
 export function servicePath(lang: Lang, id: ServiceId): string {
-  return `${sectionPath(lang, 'services')}/${getService(id).slug[lang]}`
+  return `${sectionPath(lang, 'services')}/${SERVICE_SLUGS[id][lang]}`
 }
 
 export function casePath(lang: Lang, id: string): string {
-  return `${sectionPath(lang, 'cases')}/${getCase(id).slug[lang]}`
+  const slugs = CASE_SLUGS[id]
+  if (!slugs) throw new Error(`Case not found: ${id}`)
+  return `${sectionPath(lang, 'cases')}/${slugs[lang]}`
 }
 
 export function localizedPaths(target: {
@@ -63,11 +64,11 @@ export function translatePath(pathname: string, to: Lang): string {
   if (!section) return homePath(to)
   if (third) {
     if (section === 'services') {
-      const service = getServiceBySlug(first, third)
-      if (service) return servicePath(to, service.id)
+      const id = serviceIdFromSlug(first, third)
+      if (id) return servicePath(to, id)
     } else if (section === 'cases') {
-      const item = getCaseBySlug(first, third)
-      if (item) return casePath(to, item.id)
+      const id = caseIdFromSlug(first, third)
+      if (id) return casePath(to, id)
     }
   }
   return sectionPath(to, section)
