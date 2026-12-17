@@ -141,5 +141,16 @@
     "faq": "Perguntas frequentes",
     "otherServices": "Outros serviços",
     "customQuote": "Sob consulta"
+  },
+  "casePage": {
+    "comingSoon": "Case em breve",
+    "comingSoonText": "Estamos preparando este projeto para publicação. Volte em breve ou fale com a gente.",
+    "challenge": "Desafio",
+    "solution": "Solução",
+    "gallery": "Galeria",
+    "results": "Resultados",
+    "testimonial": "Depoimento",
+    "otherCases": "Outros cases",
+    "servicesInvolved": "Serviços envolvidos"
   }
 }

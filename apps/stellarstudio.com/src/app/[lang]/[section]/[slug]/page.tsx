@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Breadcrumbs from '@/components/Breadcrumbs'
-import ContactBlock from '@/components/ContactBlock'
+import CaseDetail from '@/components/CaseDetail'
 import PageShell from '@/components/PageShell'
 import ServiceDetail from '@/components/ServiceDetail'
 import { CASES, getCaseBySlug } from '@/content/cases'
@@ -9,11 +8,9 @@ import { getServiceBySlug, SERVICES } from '@/content/services'
 import { isLang, LANGS, type Lang } from '@/lib/i18n'
 import { buildPageMetadata } from '@/lib/metadata'
 import {
-  casePath,
   localizedPaths,
   SECTION_SEGMENTS,
   sectionFromSegment,
-  sectionPath,
 } from '@/lib/routes'
 
 export const dynamicParams = false
@@ -87,25 +84,9 @@ export default async function DetailPage({ params }: { params: P }) {
     )
   }
 
-  const name = r.item.title[r.lang]
-  const defaultService = r.item.services[0] ?? 'unsure'
-  const page = casePath(r.lang, r.item.id)
-
   return (
     <PageShell>
-      <div className="mx-auto max-w-6xl px-6 pt-32 pb-24">
-        <Breadcrumbs
-          lang={r.lang}
-          items={[
-            { name: 'Stellar Studio', href: `/${r.lang}` },
-            { name: 'Cases', href: sectionPath(r.lang, 'cases') },
-            { name },
-          ]}
-        />
-        <h1 className="mt-6 text-4xl font-bold">{name}</h1>
-      </div>
-      {/* O bloco de contato é sempre o último da página */}
-      <ContactBlock lang={r.lang} defaultService={defaultService} page={page} />
+      <CaseDetail lang={r.lang} item={r.item} />
     </PageShell>
   )
 }

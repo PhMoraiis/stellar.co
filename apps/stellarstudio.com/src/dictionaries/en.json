@@ -141,5 +141,16 @@
     "faq": "Frequently asked questions",
     "otherServices": "Other services",
     "customQuote": "Custom quote"
+  },
+  "casePage": {
+    "comingSoon": "Case coming soon",
+    "comingSoonText": "We are preparing this project for publication. Check back soon or get in touch.",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "gallery": "Gallery",
+    "results": "Results",
+    "testimonial": "Testimonial",
+    "otherCases": "Other cases",
+    "servicesInvolved": "Services involved"
   }
 }
