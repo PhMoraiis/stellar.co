@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { type Dictionary, getDictionary } from '@/app/dictionaries'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import PageShell from '@/components/PageShell'
+import PrivacyPolicy from '@/components/PrivacyPolicy'
 import StackedSheets, { type SheetItem, type SheetTone } from '@/components/StackedSheets'
 import { CASES, hasPublishedCases } from '@/content/cases'
 import { getService, SERVICES } from '@/content/services'
@@ -190,17 +191,7 @@ export default async function SectionPage({
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-6xl px-6 pt-32 pb-24">
-        <Breadcrumbs
-          lang={lang}
-          items={[
-            { name: 'Stellar Studio', href: `/${lang}` },
-            { name: TEXT[section][lang].title },
-          ]}
-        />
-        <h1 className="mt-6 text-4xl font-bold">{TEXT[section][lang].title}</h1>
-      </div>
+      <PrivacyPolicy lang={lang} />
     </PageShell>
   )
 }
-
