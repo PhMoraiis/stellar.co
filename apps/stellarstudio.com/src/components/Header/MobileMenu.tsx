@@ -146,9 +146,9 @@ export default function MobileMenu({ links, lang, className = '' }: Props) {
             data-cal-link="stellar-studio/30min"
             data-cal-config='{"layout":"month_view"}'
             onClick={() => setOpen(false)}
-            className="flex w-full cursor-pointer items-center justify-center rounded-md bg-primaryds px-6 py-3 text-lg font-medium text-secondary transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="flex w-full cursor-pointer items-center justify-center rounded-md bg-primaryds px-6 py-3 text-lg font-medium text-[#171718] transition-colors hover:bg-secondaryds focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span className="mr-2 inline-block size-2 rounded-full bg-secondary" aria-hidden="true" />
+            <span className="mr-2 inline-block size-2 rounded-full bg-[#171718]" aria-hidden="true" />
             {t.btn}
           </button>
           <div className="flex justify-start">

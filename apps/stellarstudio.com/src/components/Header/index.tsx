@@ -174,14 +174,14 @@ export default function Header() {
             </nav>
             <div className="ml-auto flex items-center gap-1">
             <motion.button
-              className="bg-primaryds hover:bg-secondaryds text-secondary ml-2 sm:ml-4 px-3 py-3 sm:px-2 sm:py-2 md:px-4 md:py-2.5 lg:px-6 lg:py-2 rounded-md flex items-center font-medium transition-colors ease-in duration-300 whitespace-nowrap text-xs sm:text-sm md:text-base lg:text-lg cursor-pointer"
+              className="bg-primaryds hover:bg-secondaryds text-[#171718] ml-2 sm:ml-4 px-3 py-3 sm:px-2 sm:py-2 md:px-4 md:py-2.5 lg:px-6 lg:py-2 rounded-md flex items-center font-medium transition-colors ease-in duration-300 whitespace-nowrap text-xs sm:text-sm md:text-base lg:text-lg cursor-pointer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-cal-namespace="30min"
               data-cal-link="stellar-studio/30min"
               data-cal-config='{"layout":"month_view"}'
             >
-              <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 bg-secondary rounded-full mr-1.5 sm:mr-2" />
+              <span className="inline-block h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#171718] rounded-full mr-1.5 sm:mr-2" />
               <span>{dict.headerAndFooter.btn}</span>
             </motion.button>
             <MobileMenu links={all} lang={lang} className="text-white hover:bg-white/10" />

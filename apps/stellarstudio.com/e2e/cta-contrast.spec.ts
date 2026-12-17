@@ -79,3 +79,77 @@ test('home #services: ícone contra o círculo >= 3:1 (WCAG 1.4.11)', async ({
     expect(ratio, `ícone ${i + 1}`).toBeGreaterThanOrEqual(3)
   }
 })
+
+async function assertCtaContrast(
+  page: import('@playwright/test').Page,
+  cta: import('@playwright/test').Locator,
+  name: string,
+  hover: boolean,
+) {
+  const colors = () =>
+    cta.evaluate(el => {
+      const s = getComputedStyle(el)
+      return { fg: s.color, bg: s.backgroundColor }
+    })
+  const rest = await colors()
+  const restRatio = await contrast(page, rest.fg, rest.bg)
+  console.log(`[contraste] ${name} repouso ${restRatio.toFixed(2)} (${rest.fg} sobre ${rest.bg})`)
+  expect(restRatio).toBeGreaterThanOrEqual(4.5)
+  if (!hover) return
+
+  await cta.hover()
+  await expect.poll(async () => (await colors()).bg).not.toBe(rest.bg)
+  let prev = ''
+  await expect
+    .poll(async () => {
+      const cur = JSON.stringify(await colors())
+      const settled = cur === prev
+      prev = cur
+      return settled
+    })
+    .toBe(true)
+  const h = await colors()
+  const hoverRatio = await contrast(page, h.fg, h.bg)
+  console.log(`[contraste] ${name} hover ${hoverRatio.toFixed(2)} (${h.fg} sobre ${h.bg})`)
+  expect(hoverRatio).toBeGreaterThanOrEqual(4.5)
+}
+
+test('gaveta mobile: botão Cal >= 4.5:1 no repouso', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'mobile only')
+  await page.goto('/pt-BR')
+  await page.waitForLoadState('networkidle')
+  await page.locator('header button[aria-expanded]').click()
+  const cta = page.getByRole('dialog').locator('button[data-cal-link]')
+  await expect(cta).toBeVisible()
+  await assertCtaContrast(page, cta, 'Cal da gaveta', false)
+})
+
+test('header compacto: botão Cal >= 4.5:1 no repouso e no hover', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop only')
+  await page.goto('/pt-BR')
+  await page.waitForLoadState('networkidle')
+  // O header compacto só aparece ao rolar para cima (Lenis: espera assentar entre os passos)
+  const settle = async () => {
+    let last = -1
+    await expect
+      .poll(
+        async () => {
+          const y = await page.evaluate(() => Math.round(window.scrollY))
+          const done = y === last && y > 0
+          last = y
+          return done
+        },
+        { intervals: [300] },
+      )
+      .toBe(true)
+  }
+  await page.mouse.wheel(0, 1500)
+  await settle()
+  await page.mouse.wheel(0, -100)
+  await expect(page.locator('header .bg-primary')).toBeVisible({ timeout: 10_000 })
+  const cta = page.locator('header button[data-cal-link]')
+  await expect(cta).toHaveCount(1)
+  await expect(cta).toBeVisible()
+  await page.mouse.move(0, 400)
+  await assertCtaContrast(page, cta, 'Cal do header compacto', true)
+})
