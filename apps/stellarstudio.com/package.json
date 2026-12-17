@@ -9,7 +9,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "biome lint"
+    "lint": "biome lint",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:privacy": "PRIVACY_POLICY_REVIEWED=true playwright test"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -44,6 +47,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.11",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/negotiator": "^0.6.4",
     "@types/node": "^24.10.4",
@@ -51,7 +55,8 @@
     "@types/react-dom": "19.1.6",
     "react-icons": "^5.5.0",
     "tailwindcss": "^4.1.18",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@types/react": "19.1.7",
