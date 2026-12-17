@@ -4,8 +4,10 @@ import type { Case } from '@/content/types'
 import CaseSections from './CaseSections'
 
 vi.mock('next/image', () => ({
-  // biome-ignore lint/performance/noImgElement: mock de next/image no ambiente node
-  default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
+  default: ({ src, alt }: { src: string; alt: string }) => (
+    // biome-ignore lint/performance/noImgElement: mock de next/image no ambiente node
+    <img src={src} alt={alt} />
+  ),
 }))
 
 const base: Case = {
@@ -55,7 +57,7 @@ describe('CaseSections', () => {
       <CaseSections
         lang="pt-BR"
         item={{ ...base, results: { 'pt-BR': [], en: [] } }}
-      />,
+      />
     )
     expect(html).not.toContain('Resultados')
   })
@@ -71,7 +73,7 @@ describe('CaseSections', () => {
             en: { quote: 'Great work', author: 'Ann', role: 'CEO' },
           },
         }}
-      />,
+      />
     )
     expect(html).toContain('Testimonial')
     expect(html).toContain('Great work')

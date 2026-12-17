@@ -11,15 +11,19 @@ import type { Case } from '@/content/types'
 import type { Lang } from '@/lib/i18n'
 import { casePath, homePath, sectionPath, servicePath } from '@/lib/routes'
 import CaseSections from './CaseSections'
+import { otherCases } from './otherCases'
 
-export default async function CaseDetail({ lang, item }: { lang: Lang; item: Case }) {
+export default async function CaseDetail({
+  lang,
+  item,
+}: {
+  lang: Lang
+  item: Case
+}) {
   const dict = await getDictionary(lang)
   const t = dict.casePage
   const title = item.title[lang]
-  const others = [...CASES]
-    .sort((a, b) => a.order - b.order)
-    .filter((c) => c.id !== item.id)
-    .slice(0, 3)
+  const others = otherCases(CASES, item.id)
 
   return (
     <>
@@ -45,7 +49,7 @@ export default async function CaseDetail({ lang, item }: { lang: Lang; item: Cas
             <div className="mt-6">
               <p className="sr-only">{t.servicesInvolved}</p>
               <ul className="flex flex-wrap gap-2">
-                {item.services.map((id) => (
+                {item.services.map(id => (
                   <li key={id}>
                     <Link
                       href={servicePath(lang, id)}
@@ -87,47 +91,57 @@ export default async function CaseDetail({ lang, item }: { lang: Lang; item: Cas
               {t.comingSoon}
               <span className="text-primaryds">.</span>
             </p>
-            <p className="mt-6 max-w-2xl text-lg text-zinc-700">{t.comingSoonText}</p>
+            <p className="mt-6 max-w-2xl text-lg text-zinc-700">
+              {t.comingSoonText}
+            </p>
           </section>
         ) : (
           <>
             <CaseSections lang={lang} item={item} />
-            <section>
-              <h2 className="font-movatif text-3xl uppercase leading-tight md:text-5xl">
-                {t.otherCases}
-                <span className="text-primaryds">.</span>
-              </h2>
-              <ul className="mt-8 grid gap-4 md:grid-cols-3">
-                {others.map((o) => (
-                  <li key={o.id}>
-                    <Link
-                      href={casePath(lang, o.id)}
-                      className="group relative flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-2xl p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryds"
-                    >
-                      <GrainGradient
-                        from={o.gradient[0]}
-                        to={o.gradient[1]}
-                        className="absolute inset-0"
-                      />
-                      <span className="relative text-sm uppercase">{o.client[lang]}</span>
-                      <span className="relative inline-flex items-center gap-2 text-xl font-medium">
-                        {o.title[lang]}
-                        <ArrowRight
-                          className="size-4 transition-transform group-hover:translate-x-1"
-                          aria-hidden="true"
+            {others.length > 0 && (
+              <section>
+                <h2 className="font-movatif text-3xl uppercase leading-tight md:text-5xl">
+                  {t.otherCases}
+                  <span className="text-primaryds">.</span>
+                </h2>
+                <ul className="mt-8 grid gap-4 md:grid-cols-3">
+                  {others.map(o => (
+                    <li key={o.id}>
+                      <Link
+                        href={casePath(lang, o.id)}
+                        className="group relative flex h-full min-h-48 flex-col justify-end overflow-hidden rounded-2xl p-6 text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryds"
+                      >
+                        <GrainGradient
+                          from={o.gradient[0]}
+                          to={o.gradient[1]}
+                          className="absolute inset-0"
                         />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+                        <span className="relative text-sm uppercase">
+                          {o.client[lang]}
+                        </span>
+                        <span className="relative inline-flex items-center gap-2 text-xl font-medium">
+                          {o.title[lang]}
+                          <ArrowRight
+                            className="size-4 transition-transform group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </>
         )}
       </div>
 
       {/* O bloco de contato é sempre o último da página */}
-      <ContactBlock lang={lang} defaultService="unsure" page={casePath(lang, item.id)} />
+      <ContactBlock
+        lang={lang}
+        defaultService="unsure"
+        page={casePath(lang, item.id)}
+      />
     </>
   )
 }
