@@ -33,7 +33,7 @@
     }
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/.next", "!**/.turbo"]
+    "includes": ["**", "!**/node_modules", "!**/.next", "!**/.next-e2e", "!**/.turbo"]
   },
   "overrides": [
     {

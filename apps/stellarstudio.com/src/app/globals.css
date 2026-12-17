@@ -3,6 +3,8 @@
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Folhas empilhadas (StackedSheets): só com movimento liberado e tela alta o bastante */
+@custom-variant stack (@media (prefers-reduced-motion: no-preference) and (min-height: 561px));
 
 @theme inline {
     --color-background: var(--background);
@@ -138,6 +140,12 @@
   }
   body {
     @apply bg-background text-foreground scroll-smooth;
+  }
+
+  /* Header fixo (compacto, até ~112 px): o foco por teclado e as âncoras não ficam escondidos
+     debaixo dele (WCAG 2.4.11). Igual ao offset de 120 px dos scrolls do Lenis. */
+  html {
+    scroll-padding-top: 7.5rem;
   }
 
   /* Cor de seleção de texto customizada */

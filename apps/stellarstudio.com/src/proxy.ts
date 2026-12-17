@@ -21,7 +21,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   const isPublicFile = /\.[^/]+$/.test(pathname)
+  // Rotas internas do Next (otimizador de imagens, chunks) nunca recebem prefixo de idioma
   const isStaticRoute =
+    pathname.startsWith('/_next/') ||
     pathname.startsWith('/images/') ||
     pathname.startsWith('/fonts/') ||
     pathname.startsWith('/favicon.ico')
@@ -42,11 +44,4 @@ export function proxy(request: NextRequest) {
   // e.g. incoming request is /products
   // The new URL is now /pt-BR/products
   return NextResponse.redirect(request.nextUrl)
-}
- 
-export const config = {
-  matcher: [
-    // Skip internal paths and public files (e.g. .png, .svg, .js)
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
-  ],
 }

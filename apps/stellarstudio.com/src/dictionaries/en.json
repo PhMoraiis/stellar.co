@@ -4,7 +4,23 @@
       "solutions": "Solutions",
       "pricing": "Pricing",
       "faq": "FAQ",
-      "btn": "Schedule a Meet"
+      "btn": "Schedule a Meet",
+      "services": "Services",
+      "cases": "Cases",
+      "privacy": "Privacy",
+      "menu": "Menu",
+      "closeMenu": "Close menu",
+      "mainNav": "Main navigation",
+      "primaryMenu": "Primary menu",
+      "secondaryMenu": "Secondary menu",
+      "homeLink": "Stellar Studio - Home",
+      "scrollToTop": "Back to top",
+      "socialWhatsapp": "Stellar Studio on WhatsApp",
+      "socialInstagram": "Stellar Studio on Instagram",
+      "socialLinkedin": "Stellar Studio on LinkedIn",
+      "socialDribbble": "Stellar Studio on Dribbble",
+      "socialBehance": "Stellar Studio on Behance",
+      "heroLabel": "Main section - Stellar Studio introduction"
     },
     "hero": {
         "badge": "Now Booking 2026",
@@ -82,6 +98,95 @@
     "footer": {
       "copyright": "Copyright ©2026 Stellar Studio. All rights reserved.",
       "location": "Brasília, BR"
-    }
-    
+    },
+    "contact": {
+      "title": "Shall we put together your quote?",
+      "text": "Book a call or reach us directly on WhatsApp or by email.",
+      "calButton": "Book a call",
+      "direct": "Direct contact",
+      "whatsappLabel": "WhatsApp",
+      "whatsappNumber": "+55 61 99289-8846",
+      "emailLabel": "Email"
+    },
+    "quoteForm": {
+      "title": "Quote request",
+      "name": "Name",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "optional": "(optional)",
+      "service": "Service",
+      "serviceUnsure": "Not sure yet",
+      "budget": "Estimated budget",
+      "budgetPlaceholder": "Select a range",
+      "budgetOptions": {
+        "ate-1k": "Up to R$ 1k",
+        "1k-5k": "R$ 1–5k",
+        "5k-15k": "R$ 5–15k",
+        "15k-mais": "Over R$ 15k",
+        "nao-sei": "Not sure"
+      },
+      "message": "Message",
+      "messageHint": "Tell us about the project (20 to 2,000 characters).",
+      "honeypot": "Do not fill in this field",
+      "submit": "Send request",
+      "submitting": "Sending…",
+      "privacyNotice": "We use your data only to reply to this quote request. See our {link}.",
+      "privacyLink": "Privacy Policy",
+      "successTitle": "Request sent!",
+      "successText": "Thanks for reaching out. We will reply to the email you provided.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email.",
+        "tooShort": "Text is too short.",
+        "tooLong": "Text is too long.",
+        "invalid": "Invalid value."
+      },
+      "status": {
+        "invalid": "Please review the highlighted fields.",
+        "error": "We couldn't send it right now. Reach us on WhatsApp or by email:",
+        "rate_limited": "Too many submissions in a short time. Try again in a few minutes or reach us on WhatsApp or by email:",
+        "disabled": "The form is unavailable right now. Reach us on WhatsApp or by email:"
+      }
+    },
+  "servicePage": {
+    "requestQuote": "Request a quote",
+    "bookCall": "Book a call",
+    "includes": "What's included",
+    "howToHire": "How to hire us",
+    "howWeWork": "How we work",
+    "faq": "Frequently asked questions",
+    "otherServices": "Other services",
+    "customQuote": "Custom quote"
+  },
+  "casePage": {
+    "comingSoon": "Case coming soon",
+    "comingSoonText": "We are preparing this project for publication. Check back soon or get in touch.",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "gallery": "Gallery",
+    "results": "Results",
+    "testimonial": "Testimonial",
+    "otherCases": "Other cases",
+    "servicesInvolved": "Services involved"
+  },
+  "listing": {
+    "servicesTitle": "Services",
+    "servicesLead": "From the first sketch to launch: websites, systems, branding and content tailored to your business.",
+    "casesTitle": "Cases",
+    "casesLead": "Projects we have built with our clients, plus a few of the studio’s own concepts.",
+    "seeService": "See service",
+    "seeCase": "See case",
+    "seeCasePlaceholder": "See case coming soon",
+    "home": "Home"
+  },
+  "servicesSection": {
+    "title": "Made to make a difference",
+    "lead": "From first sketch to launch, with a lean team and clear deliveries.",
+    "seeAll": "See all services"
+  },
+  "casesSection": {
+    "title": "Work that speaks for itself",
+    "lead": "A selection of projects we built together with our clients.",
+    "seeAll": "See all cases"
   }
+}

@@ -12,9 +12,12 @@ node_modules
 
 # testing
 /coverage
+test-results/
+playwright-report/
 
 # next.js
 .next/
+.next-e2e/
 out/
 .turbo/
 
@@ -33,6 +36,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

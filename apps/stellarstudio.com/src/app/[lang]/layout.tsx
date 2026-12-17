@@ -1,4 +1,12 @@
 import type { Metadata } from 'next'
+import HtmlLang from '@/components/HtmlLang'
+
+// Gera as duas versões no build (HTML estático e cacheável) e responde 404 para qualquer outro valor de [lang]
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return [{ lang: 'pt-BR' }, { lang: 'en' }]
+}
 
 // Função para gerar metadados baseados no idioma
 export async function generateMetadata({
@@ -27,7 +35,9 @@ export async function generateMetadata({
         'transformação digital'
       ],
       locale: 'pt_BR',
-      lang: 'pt-BR'
+      lang: 'pt-BR',
+      ogImage: '/images/og-image.jpg',
+      ogImageAlt: 'Stellar Studio - Agência de Tecnologia'
     },
     'en': {
       title: 'Stellar | Strategic and Creative Technology Agency',
@@ -45,16 +55,19 @@ export async function generateMetadata({
         'technology consulting',
         'digital transformation'
       ],
-      locale: 'en',
-      lang: 'en'
+      locale: 'en_US',
+      lang: 'en',
+      ogImage: '/images/og-image-en.jpg',
+      ogImageAlt: 'Stellar Studio - Technology Agency'
     }
   }
 
   const config = locales[lang as keyof typeof locales] || locales['pt-BR']
 
   return {
+    // `absolute` evita que o template do layout raiz repita "| Stellar Studio" no fim
     title: {
-      default: config.title,
+      absolute: config.title,
       template: '%s | Stellar Studio'
     },
     description: config.description,
@@ -73,6 +86,8 @@ export async function generateMetadata({
       languages: {
         'pt-BR': '/pt-BR',
         'en': '/en',
+        // A raiz redireciona conforme o idioma do navegador
+        'x-default': '/',
       },
     },
     openGraph: {
@@ -84,10 +99,10 @@ export async function generateMetadata({
       siteName: 'Stellar Studio',
       images: [
         {
-          url: '/images/og-image.jpg',
+          url: config.ogImage,
           width: 1200,
           height: 630,
-          alt: 'Stellar Studio - Technology Agency',
+          alt: config.ogImageAlt,
         },
       ],
     },
@@ -109,10 +124,20 @@ export async function generateMetadata({
   }
 }
 
-export default async function RootLayout({
+export default async function LangLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ lang: string }>
 }) {
-  return children
+  const { lang } = await params
+
+  // O lang no conteúdo já sai no HTML do servidor; o HtmlLang corrige o <html> no cliente
+  return (
+    <div lang={lang}>
+      <HtmlLang lang={lang} />
+      {children}
+    </div>
+  )
 }

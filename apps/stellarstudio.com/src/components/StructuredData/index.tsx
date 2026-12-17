@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd"
+
 export default function StructuredData() {
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -5,23 +7,25 @@ export default function StructuredData() {
     "name": "Stellar Studio",
     "alternateName": "Stellar",
     "url": "https://stellarbr.studio",
-    "logo": "https://stellarbr.studio/images/logo.png",
+    "logo": "https://stellarbr.studio/icons/icon-256x256.png",
+    "email": "hello@stellarbr.studio",
     "description": "Stellar é uma agência de tecnologia estratégica e criativa especializada em design, desenvolvimento web e mobile, branding e soluções digitais inovadoras.",
     "foundingDate": "2024",
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "BR",
-      "addressLocality": "Brasil"
+      "addressLocality": "Brasília"
     },
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
-      "availableLanguage": "Portuguese"
+      "email": "hello@stellarbr.studio",
+      "telephone": "+55-61-99289-8846",
+      "availableLanguage": ["Portuguese", "English"]
     },
     "sameAs": [
-      "https://www.linkedin.com/company/stellar-studio",
-      "https://www.instagram.com/stellarstudio",
-      "https://twitter.com/stellarstudio"
+      "https://www.linkedin.com/company/stellarstudiobr",
+      "https://www.instagram.com/stellarstudio.br/"
     ],
     "serviceArea": {
       "@type": "Country",
@@ -73,47 +77,17 @@ export default function StructuredData() {
     "name": "Stellar Studio",
     "url": "https://stellarbr.studio",
     "description": "Agência de tecnologia estratégica e criativa especializada em design, desenvolvimento web e mobile, branding e soluções digitais inovadoras.",
+    "inLanguage": ["pt-BR", "en"],
     "publisher": {
       "@type": "Organization",
       "name": "Stellar Studio"
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": "https://stellarbr.studio/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
     }
-  }
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://stellarbr.studio"
-      }
-    ]
   }
 
   return (
     <>
       <JsonLd data={organizationSchema} />
       <JsonLd data={websiteSchema} />
-      <JsonLd data={breadcrumbSchema} />
     </>
-  )
-}
-
-function JsonLd({ data }: { data: object }) {
-  return (
-    <script
-      type="application/ld+json"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD estático, com "<" escapado
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, '\\u003c')
-      }}
-    />
   )
 }

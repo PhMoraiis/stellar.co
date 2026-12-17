@@ -1,0 +1,36 @@
+# Stellar Studio
+
+> Agência de tecnologia estratégica e criativa. Oferece branding, design de produto, UX/UI e desenvolvimento web e mobile (front-end e back-end), com foco em pequenas empresas que precisam de soluções de tecnologia de qualidade e acessíveis.
+
+Projetos típicos duram de 1 a 3 meses, incluindo planejamento, design, desenvolvimento e testes. O orçamento do site é uma estimativa inicial; o valor final depende do escopo. Há suporte técnico e manutenção após o lançamento.
+
+## Páginas
+
+- [Site em português](https://stellarbr.studio/pt-BR): apresentação, soluções, calculadora de orçamento e perguntas frequentes
+- [Site em inglês](https://stellarbr.studio/en): versão em inglês do mesmo conteúdo
+- [Ofertas](https://oferta.stellarbr.studio): página de ofertas e pacotes
+
+## Serviços
+
+- [Todos os serviços](https://stellarbr.studio/pt-BR/servicos): visão geral dos serviços, todos sob consulta
+- [Landing Page](https://stellarbr.studio/pt-BR/servicos/landing-page)
+- [Site Institucional](https://stellarbr.studio/pt-BR/servicos/site-institucional)
+- [Softwares](https://stellarbr.studio/pt-BR/servicos/softwares)
+- [Social Media](https://stellarbr.studio/pt-BR/servicos/social-media)
+- [Branding](https://stellarbr.studio/pt-BR/servicos/branding)
+- [Design de Produto UX/UI](https://stellarbr.studio/pt-BR/servicos/design-de-produto-ux-ui)
+
+## Cases
+
+- [Todos os cases](https://stellarbr.studio/pt-BR/cases): projetos desenvolvidos pela Stellar Studio
+- [Lumi Care](https://stellarbr.studio/pt-BR/cases/lumi-care): site para corretora de seguros, com cotação online e blog
+- [Hook Asaas](https://stellarbr.studio/pt-BR/cases/hook-asaas): painel para revendas acompanharem pagamentos do Asaas
+- [Pathway](https://stellarbr.studio/pt-BR/cases/pathway): landing page de um aplicativo de finanças pessoais (projeto autoral)
+
+## Contato
+
+- [E-mail](mailto:hello@stellarbr.studio): hello@stellarbr.studio
+- [WhatsApp](https://wa.me/5561992898846): +55 61 99289-8846
+- [Agendar reunião de 30 minutos](https://cal.com/stellar-studio/30min)
+- [Instagram](https://www.instagram.com/stellarstudio.br/)
+- [LinkedIn](https://www.linkedin.com/company/stellarstudiobr)

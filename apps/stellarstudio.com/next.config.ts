@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Os testes e2e buildam em outra pasta para não derrubar o `next dev` (que usa `.next`)
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     remotePatterns: [
       {
@@ -14,6 +16,9 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@phosphor-icons/react'],
   },
+  env: {
+    PRIVACY_POLICY_REVIEWED: process.env.PRIVACY_POLICY_REVIEWED ?? 'false',
+  },
   compress: true,
   poweredByHeader: false,
   generateEtags: true,
@@ -22,7 +27,10 @@ const nextConfig: NextConfig = {
   },
   // Otimizações de performance
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production',
+    removeConsole:
+      process.env.NODE_ENV === 'production'
+        ? { exclude: ['error', 'warn'] }
+        : false,
   },
   // Configurações de cache
   async rewrites() {
