@@ -550,7 +550,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: 'branding',
-    slug: SERVICE_SLUGS['branding'],
+    slug: SERVICE_SLUGS.branding,
     featured: false,
     order: 5,
     icon: 'Sparkles',

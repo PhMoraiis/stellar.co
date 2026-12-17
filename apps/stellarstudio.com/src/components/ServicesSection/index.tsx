@@ -57,7 +57,7 @@ export default async function ServicesSection({ lang }: { lang: Lang }) {
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                   </span>
-                  <span className="mt-auto flex flex-col gap-4">
+                  <div className="mt-auto flex flex-col gap-4">
                     <h3 className="font-movatif text-3xl uppercase leading-none md:text-4xl">
                       {service.name[lang]}
                     </h3>
@@ -72,7 +72,7 @@ export default async function ServicesSection({ lang }: { lang: Lang }) {
                         </span>
                       ))}
                     </span>
-                  </span>
+                  </div>
                 </Link>
               </li>
             )

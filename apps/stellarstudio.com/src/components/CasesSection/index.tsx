@@ -57,7 +57,7 @@ export default async function CasesSection({ lang }: { lang: Lang }) {
                       className="aspect-[3/4] w-full rounded-3xl"
                     />
                   )}
-                  <span className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-2">
                     <span className="text-sm font-medium uppercase tracking-wide text-[#333]">
                       {number} · {item.client[lang]}
                     </span>
@@ -65,7 +65,7 @@ export default async function CasesSection({ lang }: { lang: Lang }) {
                       {item.title[lang]}
                     </h3>
                     <span className="text-[#333]">{item.excerpt[lang]}</span>
-                  </span>
+                  </div>
                 </Link>
               </li>
             )
