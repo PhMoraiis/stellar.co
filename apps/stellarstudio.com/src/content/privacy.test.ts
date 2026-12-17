@@ -49,6 +49,21 @@ describe('PRIVACY_POLICY', () => {
     })
   }
 
+  for (const lang of LANGS) {
+    it(`cita todos os operadores em ${lang}`, () => {
+      const text = PRIVACY_POLICY.sections[lang].flatMap((s) => s.body).join('\n')
+      for (const op of ['Resend', 'Vercel', 'Meta', 'Google', 'Cal.com']) {
+        expect(text).toContain(op)
+      }
+    })
+
+    // Guarda até a revisão jurídica: remover esta asserção quando o CNPJ for preenchido
+    it(`ainda tem o placeholder de CNPJ em ${lang}`, () => {
+      const text = PRIVACY_POLICY.sections[lang].flatMap((s) => s.body).join('\n')
+      expect(text).toMatch(/\[(preencher|to be filled in)\]/)
+    })
+  }
+
   it('updatedAt é uma data ISO válida', () => {
     expect(PRIVACY_POLICY.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(Number.isNaN(Date.parse(PRIVACY_POLICY.updatedAt))).toBe(false)

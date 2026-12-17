@@ -1,10 +1,10 @@
 // RASCUNHO — pendente de revisão jurídica. Só é publicado com PRIVACY_POLICY_REVIEWED=true.
 // O texto vive em `src/content/privacy.ts`; este componente só o apresenta.
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { PRIVACY_POLICY } from '@/content/privacy'
+import { PRIVACY_CONTACT_EMAIL, PRIVACY_POLICY } from '@/content/privacy'
 import type { Lang } from '@/lib/i18n'
 
-const EMAIL = 'hello@stellarbr.studio'
+const EMAIL = PRIVACY_CONTACT_EMAIL
 
 const LABELS: Record<Lang, { title: string; home: string; updated: string; locale: string }> = {
   'pt-BR': {
@@ -54,7 +54,7 @@ export default function PrivacyPolicy({ lang }: { lang: Lang }) {
         <header>
           <h1 className="font-movatif text-4xl uppercase leading-none text-zinc-900 md:text-6xl">
             {t.title}
-            <span className="text-primaryds">.</span>
+            <span aria-hidden="true" className="text-primaryds">.</span>
           </h1>
           <p className="mt-6 text-sm text-zinc-600">
             {t.updated}{' '}
