@@ -1,19 +1,16 @@
-'use client'
-
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import { getDictionary } from '@/app/dictionaries'
 import GrainGradient from '@/components/GrainGradient'
 import { getFeaturedCases } from '@/content/cases'
-import { useDictionary } from '@/hooks/useDictionary'
-import { useLang } from '@/hooks/useLang'
+import type { Lang } from '@/lib/i18n'
 import { casePath, sectionPath } from '@/lib/routes'
 
 const FOCUS =
   'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171718]'
 
-export default function CasesSection() {
-  const lang = useLang()
-  const dict = useDictionary()
+export default async function CasesSection({ lang }: { lang: Lang }) {
+  const dict = await getDictionary(lang)
   const t = dict.casesSection
   const cases = getFeaturedCases()
 

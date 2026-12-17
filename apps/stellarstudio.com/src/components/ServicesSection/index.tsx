@@ -1,11 +1,9 @@
-'use client'
-
 import { ArrowRight, Globe, LayoutDashboard, PanelsTopLeft, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import type { ComponentType } from 'react'
+import { getDictionary } from '@/app/dictionaries'
 import { getFeaturedServices } from '@/content/services'
-import { useDictionary } from '@/hooks/useDictionary'
-import { useLang } from '@/hooks/useLang'
+import type { Lang } from '@/lib/i18n'
 import { sectionPath, servicePath } from '@/lib/routes'
 
 // Mapa explícito dos ícones usados (evita `import *` e mantém o bundle pequeno).
@@ -25,9 +23,8 @@ const CIRCLES = [
 const FOCUS =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171718]'
 
-export default function ServicesSection() {
-  const lang = useLang()
-  const dict = useDictionary()
+export default async function ServicesSection({ lang }: { lang: Lang }) {
+  const dict = await getDictionary(lang)
   const t = dict.servicesSection
   const services = getFeaturedServices()
 
