@@ -85,7 +85,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     lang: r.lang,
     paths: localizedPaths({ section: r.section }),
-    title,
+    title: `${title} | Stellar Studio`,
     description,
     // Listagem de cases fica fora do índice enquanto todos forem placeholder
     noindex: r.section === 'cases' && !hasPublishedCases(),
