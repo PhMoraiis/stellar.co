@@ -6,14 +6,13 @@ import type { Lang } from '@/lib/i18n'
 
 const EMAIL = PRIVACY_CONTACT_EMAIL
 
-const LABELS: Record<Lang, { title: string; home: string; updated: string; locale: string }> = {
+const LABELS: Record<Lang, { title: string; updated: string; locale: string }> = {
   'pt-BR': {
     title: 'Política de Privacidade',
-    home: 'Stellar Studio',
     updated: 'Atualizada em',
     locale: 'pt-BR',
   },
-  en: { title: 'Privacy Policy', home: 'Stellar Studio', updated: 'Last updated', locale: 'en-US' },
+  en: { title: 'Privacy Policy', updated: 'Last updated', locale: 'en-US' },
 }
 
 // Transforma o e-mail de contato em link mailto sem alterar o texto
@@ -35,7 +34,7 @@ function withMailto(text: string) {
   )
 }
 
-export default function PrivacyPolicy({ lang }: { lang: Lang }) {
+export default function PrivacyPolicy({ lang, homeLabel }: { lang: Lang; homeLabel: string }) {
   const t = LABELS[lang]
   const date = new Date(`${PRIVACY_POLICY.updatedAt}T00:00:00Z`).toLocaleDateString(t.locale, {
     timeZone: 'UTC',
@@ -48,7 +47,7 @@ export default function PrivacyPolicy({ lang }: { lang: Lang }) {
     <div className="mx-auto max-w-6xl px-6 pt-32 pb-24">
       <Breadcrumbs
         lang={lang}
-        items={[{ name: t.home, href: `/${lang}` }, { name: t.title }]}
+        items={[{ name: homeLabel, href: `/${lang}` }, { name: t.title }]}
       />
       <article className="mt-10 max-w-3xl text-zinc-700">
         <header>

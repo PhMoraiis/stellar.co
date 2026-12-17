@@ -180,8 +180,8 @@ export default async function SectionPage({
   if (!r) notFound()
   const { lang, section } = r
 
+  const dict = await getDictionary(lang)
   if (section !== 'privacy') {
-    const dict = await getDictionary(lang)
     return (
       <PageShell>
         <Listing lang={lang} section={section} dict={dict} />
@@ -191,7 +191,7 @@ export default async function SectionPage({
 
   return (
     <PageShell>
-      <PrivacyPolicy lang={lang} />
+      <PrivacyPolicy lang={lang} homeLabel={dict.listing.home} />
     </PageShell>
   )
 }

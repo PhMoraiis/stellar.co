@@ -73,9 +73,9 @@ export default async function ServiceDetail({
         <Breadcrumbs
           lang={lang}
           items={[
-            { name: 'Stellar Studio', href: homePath(lang) },
+            { name: dict.listing.home, href: homePath(lang) },
             {
-              name: lang === 'en' ? 'Services' : 'Serviços',
+              name: dict.headerAndFooter.services,
               href: sectionPath(lang, 'services'),
             },
             { name },

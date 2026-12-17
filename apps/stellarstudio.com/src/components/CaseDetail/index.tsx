@@ -31,8 +31,8 @@ export default async function CaseDetail({
         <Breadcrumbs
           lang={lang}
           items={[
-            { name: 'Stellar Studio', href: homePath(lang) },
-            { name: 'Cases', href: sectionPath(lang, 'cases') },
+            { name: dict.listing.home, href: homePath(lang) },
+            { name: dict.headerAndFooter.cases, href: sectionPath(lang, 'cases') },
             { name: title },
           ]}
         />
