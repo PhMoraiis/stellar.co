@@ -1,9 +1,10 @@
 packages:
   - apps/*
 
-onlyBuiltDependencies:
-  - '@biomejs/biome'
-  - sharp
+# pnpm 11+: pacotes autorizados a rodar scripts de instalação
+allowBuilds:
+  '@biomejs/biome': true
+  sharp: true
 
 # Correções de segurança apontadas pelo Dependabot em dependências indiretas
 overrides:
