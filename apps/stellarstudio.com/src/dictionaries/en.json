@@ -9,7 +9,18 @@
       "cases": "Cases",
       "privacy": "Privacy",
       "menu": "Menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "mainNav": "Main navigation",
+      "primaryMenu": "Primary menu",
+      "secondaryMenu": "Secondary menu",
+      "homeLink": "Stellar Studio - Home",
+      "scrollToTop": "Back to top",
+      "socialWhatsapp": "Stellar Studio on WhatsApp",
+      "socialInstagram": "Stellar Studio on Instagram",
+      "socialLinkedin": "Stellar Studio on LinkedIn",
+      "socialDribbble": "Stellar Studio on Dribbble",
+      "socialBehance": "Stellar Studio on Behance",
+      "heroLabel": "Main section - Stellar Studio introduction"
     },
     "hero": {
         "badge": "Now Booking 2026",

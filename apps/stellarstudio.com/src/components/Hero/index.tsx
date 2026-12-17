@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section 
       className="relative flex min-h-screen w-full items-center justify-center overflow-hidden p-4 py-16 md:py-24 lg:py-32"
-      aria-label="Seção principal - Apresentação da Stellar Studio"
+      aria-label={dict.headerAndFooter.heroLabel}
     >
       <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center px-4 sm:px-6 lg:px-8 gap-6">
         <button

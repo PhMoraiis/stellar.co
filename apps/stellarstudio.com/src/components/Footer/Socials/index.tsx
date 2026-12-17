@@ -1,3 +1,6 @@
+'use client'
+
+import { useDictionary } from '@/hooks/useDictionary'
 import {
   RiBehanceFill,
   RiDribbbleFill,
@@ -6,36 +9,40 @@ import {
   RiWhatsappFill,
 } from 'react-icons/ri'
 
+type Dictionary = ReturnType<typeof useDictionary>
+
 // Deixe `route` vazio para esconder a rede até o perfil existir
-const NavSocialItems = [
+const navSocialItems = (labels: Dictionary['headerAndFooter']) => [
   {
     icon: <RiWhatsappFill aria-hidden="true" />,
-    label: 'WhatsApp da Stellar Studio',
+    label: labels.socialWhatsapp,
     route: 'https://wa.me/5561992898846',
   },
   {
     icon: <RiInstagramFill aria-hidden="true" />,
-    label: 'Instagram da Stellar Studio',
+    label: labels.socialInstagram,
     route: 'https://www.instagram.com/stellarstudio.br/',
   },
   {
     icon: <RiLinkedinFill aria-hidden="true" />,
-    label: 'LinkedIn da Stellar Studio',
+    label: labels.socialLinkedin,
     route: 'https://www.linkedin.com/company/stellarstudiobr',
   },
   {
     icon: <RiDribbbleFill aria-hidden="true" />,
-    label: 'Dribbble da Stellar Studio',
+    label: labels.socialDribbble,
     route: '',
   },
   {
     icon: <RiBehanceFill aria-hidden="true" />,
-    label: 'Behance da Stellar Studio',
+    label: labels.socialBehance,
     route: '',
   },
 ]
 
 const FooterSocials = () => {
+  const dict = useDictionary()
+  const NavSocialItems = navSocialItems(dict.headerAndFooter)
   return (
     <ul className="flex space-x-4 text-gray-200 text-xl lg:text-4xl md:text-3xl mt-4">
       {NavSocialItems.filter((item) => item.route).map((item) => (

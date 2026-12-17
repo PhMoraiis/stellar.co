@@ -87,18 +87,18 @@ export default function Header() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           role="banner"
-          aria-label="Navegação principal"
+          aria-label={dict.headerAndFooter.mainNav}
         >
           <div className="flex items-center justify-center px-2 xs:px-4 sm:px-6">
             <div className="flex items-center justify-between w-full max-w-sm sm:max-w-sm md:max-w-md lg:max-w-lg">
-              <nav className="hidden md:flex items-center space-x-2 xs:space-x-3 sm:space-x-4 md:space-x-5 lg:space-x-8 mr-1 xs:mr-2 sm:mr-3" aria-label="Menu principal">
+              <nav className="hidden md:flex items-center space-x-2 xs:space-x-3 sm:space-x-4 md:space-x-5 lg:space-x-8 mr-1 xs:mr-2 sm:mr-3" aria-label={dict.headerAndFooter.primaryMenu}>
                 {desktop.slice(0, 2).map(renderInitial)}
               </nav>
 
               <Link
                 href={homePath(lang)}
                 className="flex justify-center items-center mx-1 xs:mx-2 sm:mx-3"
-                aria-label="Stellar Studio - Página inicial"
+                aria-label={dict.headerAndFooter.homeLink}
               >
                 <div className="hidden xs:block">
                   <StellarLogo width={25} height={25} aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function Header() {
                 </div>
               </Link>
 
-              <nav className="hidden md:flex items-center space-x-2 xs:space-x-3 sm:space-x-4 md:space-x-5 lg:space-x-6 ml-1 xs:ml-2 sm:ml-3" aria-label="Menu secundário">
+              <nav className="hidden md:flex items-center space-x-2 xs:space-x-3 sm:space-x-4 md:space-x-5 lg:space-x-6 ml-1 xs:ml-2 sm:ml-3" aria-label={dict.headerAndFooter.secondaryMenu}>
                 {desktop.slice(2).map(renderInitial)}
               </nav>
               <MobileMenu links={all} lang={lang} className="text-gray-800 hover:bg-black/5" />

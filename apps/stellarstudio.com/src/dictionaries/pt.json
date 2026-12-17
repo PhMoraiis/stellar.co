@@ -9,7 +9,18 @@
       "cases": "Cases",
       "privacy": "Privacidade",
       "menu": "Menu",
-      "closeMenu": "Fechar menu"
+      "closeMenu": "Fechar menu",
+      "mainNav": "Navegação principal",
+      "primaryMenu": "Menu principal",
+      "secondaryMenu": "Menu secundário",
+      "homeLink": "Stellar Studio - Página inicial",
+      "scrollToTop": "Voltar ao topo",
+      "socialWhatsapp": "WhatsApp da Stellar Studio",
+      "socialInstagram": "Instagram da Stellar Studio",
+      "socialLinkedin": "LinkedIn da Stellar Studio",
+      "socialDribbble": "Dribbble da Stellar Studio",
+      "socialBehance": "Behance da Stellar Studio",
+      "heroLabel": "Seção principal - Apresentação da Stellar Studio"
     },
     "hero": {
         "badge": "Agenda de 2026 Aberta",

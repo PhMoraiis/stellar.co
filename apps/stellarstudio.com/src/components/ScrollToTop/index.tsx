@@ -4,6 +4,7 @@ import { useLenis } from 'lenis/react'
 import { motion, AnimatePresence } from 'motion/react'
 import { ArrowUp } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { useDictionary } from '@/hooks/useDictionary'
 
 /**
  * Botão flutuante para voltar ao topo da página
@@ -11,6 +12,7 @@ import { useState, useEffect } from 'react'
  */
 export default function ScrollToTop() {
   const lenis = useLenis()
+  const dict = useDictionary()
   const [isVisible, setIsVisible] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
 
@@ -54,7 +56,7 @@ export default function ScrollToTop() {
           className="fixed bottom-8 right-8 z-40 group"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          aria-label="Voltar ao topo"
+          aria-label={dict.headerAndFooter.scrollToTop}
         >
           {/* Círculo de progresso */}
           <svg
