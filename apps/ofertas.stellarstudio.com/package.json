@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"engines": {
-		"node": "24.x"
+		"node": "26.x"
 	},
 	"scripts": {
 		"dev": "next dev --turbopack --port 3003",
@@ -30,7 +30,7 @@
 	},
 	"devDependencies": {
 		"@tailwindcss/postcss": "^4.1.18",
-		"@types/node": "^24.10.4",
+		"@types/node": "^26.6.11",
 		"@types/react": "19.1.7",
 		"@types/react-dom": "19.1.6",
 		"tailwindcss": "^4.1.18",
