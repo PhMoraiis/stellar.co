@@ -10,7 +10,6 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer'
@@ -35,6 +34,7 @@ export default function MobileMenu({ links, lang, className = '' }: Props) {
   const lenis = useLenis()
   const [open, setOpen] = useState(false)
   const pendingHash = useRef<string | null>(null)
+  const fallbackTimer = useRef<number | undefined>(undefined)
 
   // Enquanto a gaveta está aberta, o Lenis não rola a página de trás
   useEffect(() => {
@@ -42,6 +42,8 @@ export default function MobileMenu({ links, lang, className = '' }: Props) {
     lenis?.stop()
     return () => lenis?.start()
   }, [open, lenis])
+
+  useEffect(() => () => window.clearTimeout(fallbackTimer.current), [])
 
   const flushHash = useCallback(() => {
     const id = pendingHash.current
@@ -65,7 +67,8 @@ export default function MobileMenu({ links, lang, className = '' }: Props) {
     if (link.href.startsWith('#')) {
       event.preventDefault()
       pendingHash.current = link.href.slice(1)
-      window.setTimeout(flushHash, SCROLL_FALLBACK_MS)
+      window.clearTimeout(fallbackTimer.current)
+      fallbackTimer.current = window.setTimeout(flushHash, SCROLL_FALLBACK_MS)
     }
     setOpen(false)
   }
@@ -100,7 +103,6 @@ export default function MobileMenu({ links, lang, className = '' }: Props) {
             {t.menu}
             <span className="text-primaryds">.</span>
           </DrawerTitle>
-          <DrawerDescription className="sr-only">{t.menu}</DrawerDescription>
           <DrawerClose asChild>
             <button
               type="button"
